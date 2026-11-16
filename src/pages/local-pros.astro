@@ -267,8 +267,8 @@ const jsonLd = [realEstateAgent(), itemList, faqSchema(faq)];
   .lp-featured { padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.25rem) clamp(1.25rem, 0.75rem + 1.5vw, 1.75rem); }
   .lp-directory { padding-block: clamp(1.25rem, 0.75rem + 1.5vw, 1.75rem) clamp(3rem, 2rem + 4vw, 4.5rem); }
 
-  /* Featured row (three cards) */
-  .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 0.9rem; }
+  /* Featured row: three across, so five or six cards fill two tidy rows */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 0.9rem; }
   .feat-person { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.2rem; }
   .feat-face {
     width: 44px; height: 44px;

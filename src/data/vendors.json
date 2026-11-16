@@ -145,6 +145,19 @@
       }
     },
     {
+      "name": "Terra Aesthetics by Mackenzie",
+      "category": "wellness",
+      "person": "Mackenzie Stent",
+      "personTitle": "Licensed Advanced Aesthetician",
+      "headshot": "/assets/pros/mackenzie-stent.jpg",
+      "tagline": "Intentional care, beauty for all",
+      "blurb": "Mackenzie is a Licensed Advanced Aesthetician with more than 14 years of experience in microneedling, customized facials, waxing, tinting, and more. She pairs results-driven skincare with a calm, relaxing visit, so you leave unwound, rebalanced, and looking and feeling your best.",
+      "featured": true,
+      "recommended": true,
+      "placeholder": false,
+      "logo": "/assets/pros/terra-aesthetics.png"
+    },
+    {
       "name": "A trusted home inspector",
       "category": "inspection",
       "blurb": "We are finalizing the West Linn home inspector we refer most. Ask Melissa for a name in the meantime.",
