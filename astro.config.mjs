@@ -3,6 +3,7 @@ import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel/serverless';
 import { SITE_URL } from './src/lib/site-url.js';
+import { readFileSync } from 'node:fs';
 
 // Local dev/build only: mirror .env into process.env so server routes can read
 // secrets at runtime. Server code must use process.env (never a computed lookup
@@ -13,6 +14,9 @@ for (const [key, value] of Object.entries(localEnv)) {
   if (process.env[key] === undefined) process.env[key] = value;
 }
 
+// While the Community Hub is unlisted (see src/lib/hub.js) it stays out of the sitemap.
+const hubListed = JSON.parse(readFileSync(new URL('./src/data/site.json', import.meta.url), 'utf8')).communityHub?.listed !== false;
+
 // Production origin (canonical + sitemap URLs). Edit src/lib/site-url.js to change.
 const SITE = SITE_URL;
 
@@ -22,7 +26,7 @@ const SITE = SITE_URL;
 export default defineConfig({
   site: SITE,
   adapter: vercel(),
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => hubListed || !/^\/community(\/|$)/.test(new URL(page).pathname) })],
   build: {
     inlineStylesheets: 'auto',
   },

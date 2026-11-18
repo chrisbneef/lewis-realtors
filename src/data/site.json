@@ -1,4 +1,8 @@
 {
+  "communityHub": {
+    "_note": "false = live but unlisted (no menu link, noindex, not in the sitemap). See src/lib/hub.js before changing.",
+    "listed": false
+  },
   "brand": "Lewis Realtors",
   "tagline": "West Linn, block by block.",
   "motto": "Making Your Move Happen",
@@ -148,6 +152,10 @@
     {
       "label": "Neighborhoods",
       "href": "/#neighborhoods"
+    },
+    {
+      "label": "Community",
+      "href": "/community"
     },
     {
       "label": "Services",

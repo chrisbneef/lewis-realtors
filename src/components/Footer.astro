@@ -1,5 +1,6 @@
 ---
 import site from "../data/site.json";
+import { navItems } from "../lib/hub.js";
 const year = 2026;
 ---
 
@@ -18,7 +19,7 @@ const year = 2026;
       <nav class="foot-col" aria-label="Footer">
         <h3 class="foot-h">Explore</h3>
         <ul role="list">
-          {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {navItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
           <li><a href="/local-pros">Local Pros We Trust</a></li>
           <li><a href="/financing">Financing Partner</a></li>
           <li><a href={site.teamSite.href} target="_blank" rel="noopener noreferrer">Team Site: {site.teamSite.label}</a></li>

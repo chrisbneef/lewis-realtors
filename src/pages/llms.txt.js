@@ -6,6 +6,8 @@ import services from "../data/services.json";
 import { SITE_URL } from "../lib/site-url.js";
 import { hoodMarket, money, moneyFull, latestSold, rmlsSold } from "../lib/market.js";
 import { getCollection } from "astro:content";
+import { parks, parksWith, checkedLabel } from "../lib/parks.js";
+import { hubListed } from "../lib/hub.js";
 
 export const prerender = true;
 
@@ -38,6 +40,11 @@ export async function GET() {
   L.push(`- [FAQ](${u("/faq")}): how the reports and the buying or selling process work.`);
   L.push(`- [How we measure](${u("/methodology")}): data sources, definitions, and update schedule behind every market figure.`);
   L.push(`- [Journal](${u("/blog")}): weekly ${site.city} articles, alternating real estate and lifestyle.`);
+  if (hubListed) {
+    L.push(`- [Community hub](${u("/community")}): parks, river access, and local life in ${site.city}.`);
+    L.push(`- [Parks](${u("/community/parks")}): all ${parks.length} park sites on the City of ${site.city}'s list, with amenities, rules, maps, and nearby neighborhoods.`);
+    L.push(`- [River access](${u("/community/river-access")}): the ${parksWith("boat").length} boat ramps and ${parksWith("river").length} park sites with river access on the Willamette and Tualatin.`);
+  }
   L.push("");
 
   if (posts.length) {
@@ -56,6 +63,14 @@ export async function GET() {
     L.push(`- [${h.name}](${u(`/neighborhoods/${h.slug}`)}): ${h.character}; ${price}; fits ${h.serviceFit.toLowerCase()}.`);
   }
   L.push("");
+
+  if (hubListed) {
+    L.push(`## ${site.city} parks (City of ${site.city}, checked ${checkedLabel})`);
+    for (const p of parks) {
+      L.push(`- [${p.name}](${u(`/community/parks/${p.slug}`)}): ${p.summary}`);
+    }
+    L.push("");
+  }
 
   const sold = latestSold();
   if (sold) {

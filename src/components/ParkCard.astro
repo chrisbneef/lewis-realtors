@@ -1,0 +1,69 @@
+---
+// One park in a grid. The whole card is a link to the park's page, where the
+// photo's credit is shown.
+import { facetLabel } from "../lib/parks.js";
+
+const { park, miles = null } = Astro.props;
+// The few facts worth a pill: lead with what people filter by.
+const ORDER = ["river", "boat", "dogs", "pickleball", "spray", "playground", "shelter", "fields", "trails", "courts"];
+const pills = ORDER.filter((id) => park.facets.includes(id)).slice(0, 3);
+const where = park.hoods.length ? park.hoods[0].name : null;
+---
+
+<a
+  class="pcard card"
+  href={`/community/parks/${park.slug}`}
+  data-park
+  data-facets={park.facets.join(" ")}
+  data-name={`${park.name} ${park.kicker} ${where ?? ""}`.toLowerCase()}
+>
+  {park.cardPhoto ? (
+    <span class="pcard-photo">
+      <img src={park.cardPhoto.thumb} alt="" width="480" height="320" loading="lazy" decoding="async" />
+    </span>
+  ) : (
+    <span class="pcard-photo pcard-photo--none" aria-hidden="true"><span class="pill pill--placeholder">No photo yet</span></span>
+  )}
+  <span class="pcard-body">
+    <span class="pcard-top">
+      <span class="pcard-kicker">{park.kicker}</span>
+      {miles != null && <span class="pcard-miles">{miles < 0.1 ? "Next door" : `${miles.toFixed(1)} mi`}</span>}
+    </span>
+    <h3 class="pcard-name">{park.name}</h3>
+    <p class="pcard-meta">
+      {[park.acresLabel, where && `In ${where}`].filter(Boolean).join(" · ") || "West Linn"}
+    </p>
+    {pills.length > 0 && (
+      <ul class="pcard-pills" role="list">
+        {pills.map((id) => <li class="pill pill--azure">{facetLabel(id)}</li>)}
+      </ul>
+    )}
+  </span>
+</a>
+
+<style>
+  .pcard { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  /* The filter sets the hidden attribute; display:flex above would otherwise override it. */
+  .pcard[hidden] { display: none; }
+  .pcard-photo { display: block; aspect-ratio: 3 / 2; background: var(--cream-deep); }
+  .pcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* No photo is shown as pending, the same dashed language as an unconfirmed figure. */
+  .pcard-photo--none { display: grid; place-items: center; border-bottom: 1px dashed var(--line-strong); }
+  .pcard-photo--none .pill { background: var(--bg-elevated); border-color: var(--line-strong); color: var(--ink-soft); }
+  .pcard-body { display: flex; flex-direction: column; flex-grow: 1; gap: 0.55rem; padding: 1.3rem 1.5rem 1.4rem; }
+  .pcard-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; }
+  .pcard-kicker { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--azure-deep); }
+  .pcard-miles { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+  .pcard-name { font-size: var(--fs-h3); line-height: 1.12; }
+  .pcard-meta { font-size: var(--fs-eyebrow); color: var(--ink-muted); flex-grow: 1; }
+  .pcard-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+
+  /* On a phone the photo moves to the side, so a long list stays a short scroll. */
+  @media (max-width: 600px) {
+    .pcard { flex-direction: row; }
+    .pcard-photo { flex: 0 0 6.75rem; aspect-ratio: auto; }
+    .pcard-photo--none { border-bottom: 0; border-right: 1px dashed var(--line-strong); }
+    .pcard-photo--none .pill { display: none; }
+    .pcard-body { padding: 1rem 1.1rem 1.1rem; min-width: 0; }
+  }
+</style>

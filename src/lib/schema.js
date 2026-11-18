@@ -211,3 +211,66 @@ export function blogSchema(posts) {
     })),
   };
 }
+
+// A city park. Only what the City of West Linn publishes: name, address,
+// coordinates, and its own amenity tags. `park` is a record from lib/parks.js.
+export function parkSchema(park) {
+  const url = `${ORIGIN}/community/parks/${park.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Park",
+    "@id": `${url}#park`,
+    name: park.name,
+    url,
+    ...(park.summary ? { description: park.summary } : {}),
+    address: {
+      "@type": "PostalAddress",
+      ...(park.address ? { streetAddress: park.address, postalCode: site.zip } : {}),
+      addressLocality: site.city,
+      addressRegion: "OR",
+      addressCountry: "US",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: park.coord[1], longitude: park.coord[0] },
+    ...(park.managedBy ? {} : { publicAccess: true }),
+    amenityFeature: park.groups
+      .flatMap((g) => g.items)
+      .map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+    ...(park.photo
+      ? {
+          image: {
+            "@type": "ImageObject",
+            contentUrl: `${ORIGIN}${park.photo.src}`,
+            width: park.photo.width,
+            height: park.photo.height,
+            caption: park.photo.caption,
+            creditText: park.photo.credit,
+            // License fields only where we hold a license on record.
+            ...(park.photo.kind === "licensed"
+              ? {
+                  creator: { "@type": "Person", name: park.photo.creator ?? park.photo.credit },
+                  license: park.photo.licenseUrl,
+                  acquireLicensePage: park.photo.sourceUrl,
+                }
+              : {}),
+          },
+        }
+      : {}),
+    sameAs: [park.cityUrl],
+  };
+}
+
+// An ordered list of pages on this site (the parks index, river access).
+export function itemList(name, items) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      url: `${ORIGIN}${it.path}`,
+    })),
+  };
+}

@@ -1,0 +1,160 @@
+---
+// A park's photographs: one large frame, and a strip of small ones beneath it
+// when there is more than one. Choosing a small photo swaps it into the frame.
+//
+// Every photo, caption and credit is in the HTML. Without JavaScript the first
+// photo shows and each small one is a plain link to its full-size file.
+import PhotoCredit from "./PhotoCredit.astro";
+
+const { photos, tall = false } = Astro.props;
+const many = photos.length > 1;
+// A park with only small originals gets a smaller frame, so nothing is blown up.
+const compact = photos.every((p) => p.width < 1000);
+const sizes = compact ? "(max-width: 720px) 100vw, 672px" : "(max-width: 1280px) 100vw, 1200px";
+---
+
+<div class:list={["pgal", { "pgal--compact": compact, "pgal--tall": tall && !compact }]} data-gallery>
+  <div class="pgal-stage">
+    {photos.map((p, i) => {
+      const srcset = p.small !== p.src ? `${p.small} 800w, ${p.src} ${p.width}w` : undefined;
+      return (
+        <figure class="pgal-slide" data-slide hidden={i > 0}>
+          <div class:list={["pgal-frame", { "pgal-frame--whole": p.whole }]}>
+            <img
+              src={p.src}
+              srcset={srcset}
+              sizes={srcset && sizes}
+              width={p.width}
+              height={p.height}
+              alt={p.alt}
+              loading="lazy"
+              decoding="async"
+              style={p.whole ? `max-width: ${p.width}px` : p.focus ? `object-position: ${p.focus}` : undefined}
+            />
+          </div>
+          <figcaption class="pgal-cap">
+            <span class="pgal-what">
+              {many && <span class="pgal-count">{i + 1} of {photos.length}</span>}
+              {p.caption}
+            </span>
+            <PhotoCredit photo={p} />
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+
+  {many && (
+    <ul class="pgal-strip" role="list" aria-label="More photos of this park">
+      {photos.map((p, i) => (
+        <li>
+          <a
+            class="pgal-thumb"
+            href={p.src}
+            data-thumb={i}
+            aria-current={i === 0 ? "true" : undefined}
+            aria-label={`Photo ${i + 1} of ${photos.length}: ${p.caption}`}
+          >
+            <img src={p.thumb} alt="" width="480" height="320" loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
+    const slides = [...gallery.querySelectorAll<HTMLElement>("[data-slide]")];
+    const thumbs = [...gallery.querySelectorAll<HTMLAnchorElement>("[data-thumb]")];
+    // Hidden photos are not downloaded until wanted. Start fetching them when
+    // the visitor first reaches for the strip, so a click does not show a blank frame.
+    const warm = () => gallery.querySelectorAll<HTMLImageElement>("[data-slide] img").forEach((img) => { img.loading = "eager"; });
+    const strip = gallery.querySelector(".pgal-strip");
+    strip?.addEventListener("pointerenter", warm, { once: true });
+    strip?.addEventListener("focusin", warm, { once: true });
+    strip?.addEventListener("touchstart", warm, { once: true, passive: true });
+    for (const thumb of thumbs) {
+      thumb.addEventListener("click", (event) => {
+        // Let a modified click (new tab, download) do what the visitor asked.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const index = Number(thumb.dataset.thumb);
+        slides.forEach((slide, i) => { slide.hidden = i !== index; });
+        thumbs.forEach((t, i) => {
+          if (i === index) t.setAttribute("aria-current", "true");
+          else t.removeAttribute("aria-current");
+        });
+      });
+    }
+  }
+</script>
+
+<style>
+  .pgal { min-width: 0; }
+  .pgal--compact { max-width: 42rem; }
+  .pgal-slide { margin: 0; }
+  .pgal-frame {
+    aspect-ratio: 2 / 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--cream-deep);
+  }
+  .pgal--compact .pgal-frame { aspect-ratio: 4 / 3; }
+  /* A gallery with an upright photo gets a taller frame, for every slide alike,
+     so swapping never moves the page. */
+  .pgal--tall .pgal-frame { aspect-ratio: 16 / 9; }
+  .pgal-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Shown whole and no larger than the original, centered on the plate. */
+  /* The mat around it makes it read as a mounted plate, not a letterbox. */
+  .pgal-frame--whole { padding: clamp(0.75rem, 0.5rem + 1vw, 1.25rem); }
+  .pgal-frame--whole img { object-fit: contain; margin-inline: auto; border-radius: var(--radius-sm); }
+
+  /* The caption reads like the line under a field-guide plate: what, then who. */
+  .pgal-cap {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 0.3rem 2rem;
+    margin-top: 0.9rem;
+    font-size: var(--fs-eyebrow);
+    line-height: 1.6;
+  }
+  .pgal-what { color: var(--ink-soft); }
+  .pgal-count { margin-right: 0.7rem; font-weight: 500; letter-spacing: 0.08em; color: var(--gold-deep); }
+
+  .pgal-strip {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 1.1rem 0 0; padding: 0; list-style: none;
+  }
+  .pgal-thumb {
+    display: block;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    opacity: 0.88;
+    transition: opacity var(--dur) var(--ease), outline-color var(--dur) var(--ease);
+  }
+  .pgal-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .pgal-thumb:hover, .pgal-thumb:focus-visible { opacity: 1; }
+  .pgal-thumb:hover { outline-color: var(--gold); }
+  /* Gold marks the photo in the frame, the same way it marks the park on the map. */
+  .pgal-thumb[aria-current] { opacity: 1; outline-color: var(--gold-deep); }
+  /* Keyboard focus is a heavier, ink ring so it never reads as "selected". */
+  .pgal-thumb:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  @media (max-width: 700px) {
+    .pgal-frame { aspect-ratio: 3 / 2; }
+    .pgal--tall .pgal-frame { aspect-ratio: 1 / 1; }
+  }
+  @media (max-width: 1000px) {
+    /* One swipe row on a phone or tablet, with thumbs big enough to tap. */
+    .pgal-strip {
+      display: flex; overflow-x: auto; gap: 0.6rem;
+      padding: 4px; margin-inline: -4px;
+      scroll-snap-type: x proximity;
+    }
+    .pgal-strip li { flex: 0 0 6.5rem; scroll-snap-align: start; }
+  }
+</style>

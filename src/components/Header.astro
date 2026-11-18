@@ -1,5 +1,6 @@
 ---
 import site from "../data/site.json";
+import { navItems } from "../lib/hub.js";
 ---
 
 <header class="site-header" data-header>
@@ -10,7 +11,7 @@ import site from "../data/site.json";
 
     <nav class="nav" data-nav aria-label="Primary">
       <ul role="list" class="nav-list">
-        {site.nav.map((item) => (
+        {navItems.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>

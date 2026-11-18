@@ -11,6 +11,8 @@ import boundaries from "../../data/neighborhood-boundaries.json";
 import services from "../../data/services.json";
 import faq from "../../data/faq.json";
 import { priceLabel, reportReady } from "../../lib/market.js";
+import { parksIn, listNames, checkedLabel } from "../../lib/parks.js";
+import { hubListed } from "../../lib/hub.js";
 import { realEstateAgent, placeSchema, faqSchema, breadcrumb } from "../../lib/schema.js";
 
 export function getStaticPaths() {
@@ -67,6 +69,9 @@ const trendTitle = useNbTrend ? `${hood.name} median asking price` : "West Linn 
 const trendCaption = useNbTrend
   ? `Median asking price for single-family and multi-family homes in ${hood.name}, from monthly snapshots.`
   : "Median asking price across all West Linn home types.";
+
+// City parks whose map point falls inside this neighborhood's official boundary.
+const hoodParks = parksIn(hood.slug);
 
 const schoolLocator = "https://www.wlwv.k12.or.us/forms-systems/registration-information/school-boundaries";
 
@@ -239,6 +244,37 @@ const summary = showNeighborhood
           apart, and who it fits best. Enter your email and you'll be first to get it.
         </p>
         <a class="link" href="/neighborhoods/bolton">See a finished neighborhood: Bolton <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+  )}
+
+  <!-- Parks inside the boundary (Community Hub) -->
+  {hubListed && hoodParks.length > 0 && (
+    <section class="section--tight section--cream">
+      <div class="wrap nb-parks" data-reveal>
+        <div class="nb-parks-head">
+          <p class="eyebrow">Parks</p>
+          <h2 class="nb-schools-title">Parks in {hood.name}</h2>
+          <p class="nb-schools-sub">
+            {hoodParks.length === 1
+              ? `One park site on the City's list, ${hoodParks[0].name}, sits inside the official ${hood.name} boundary.`
+              : `${hoodParks.length} park sites on the City's list sit inside the official ${hood.name} boundary: ${listNames(hoodParks)}.`}
+          </p>
+        </div>
+        <ul class="nb-parks-list" role="list">
+          {hoodParks.map((p) => (
+            <li>
+              <a href={`/community/parks/${p.slug}`}>
+                <span class="nb-park-name">{p.name}</span>
+                <span class="nb-park-meta">{[p.kicker, p.acresLabel].filter(Boolean).join(" · ")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="nb-map-note">
+          Park locations from the City of West Linn park list, last checked {checkedLabel}.
+          <a href="/community/parks">See all West Linn parks</a>.
+        </p>
       </div>
     </section>
   )}
@@ -445,6 +481,17 @@ const summary = showNeighborhood
       transform: translate(-50%, 50%);
     }
   }
+
+  .nb-parks-head { margin-bottom: 1.4rem; max-width: 60ch; }
+  .nb-parks-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 2.5rem; border-top: 1px solid var(--line-strong); }
+  .nb-parks-list li { border-bottom: 1px solid var(--line); }
+  .nb-parks-list a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.95rem 0; transition: transform var(--dur) var(--ease); }
+  .nb-parks-list a:hover { transform: translateX(0.5rem); }
+  .nb-park-name { font-size: var(--fs-lead); line-height: 1.25; color: var(--ink); }
+  .nb-parks-list a:hover .nb-park-name { color: var(--gold-deep); }
+  .nb-park-meta { font-size: var(--fs-eyebrow); color: var(--ink-muted); }
+  .nb-parks .nb-map-note { padding-inline: 0; }
+  .nb-parks .nb-map-note a { text-decoration: underline; text-underline-offset: 2px; }
 
   .nb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: center; }
   .nb-stats-lead { color: var(--ink-soft); margin-top: 1.2rem; }

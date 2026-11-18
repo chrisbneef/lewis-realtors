@@ -1,0 +1,43 @@
+---
+// A Leaflet map of parks. The page must also load Leaflet's stylesheet in its
+// <head> slot (see LEAFLET_CSS in the pages that use this). Without JavaScript
+// the note still names the source, and every park is linked in the page body.
+const { points, focus = null, boundary = null, note, tall = false } = Astro.props;
+// Escape "<" so a name can never close the script tag early.
+const data = JSON.stringify({ points, focus, boundary }).replace(/</g, "\\u003c");
+---
+
+<div class="pmap card" data-reveal>
+  <div id="parks-map" class:list={["pmap-canvas", { "pmap-canvas--tall": tall }]} role="region" aria-label="Map of West Linn parks. Every park on the map is also listed as a link on this page."></div>
+  <script type="application/json" id="parks-map-data" set:html={data} is:inline></script>
+  {note && <p class="pmap-note">{note}</p>}
+</div>
+
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../scripts/parks-map.js"></script>
+
+<style>
+  .pmap { padding: 0.7rem; overflow: hidden; }
+  /* The panel is a frame, not a link: it should not lift like a card. */
+  .pmap.card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .pmap-canvas { height: clamp(300px, 42vh, 460px); width: 100%; border-radius: var(--radius); background: var(--azure-tint); z-index: 0; }
+  .pmap-canvas--tall { height: clamp(360px, 62vh, 640px); }
+  .pmap-note { font-size: var(--fs-eyebrow); color: var(--ink-muted); padding: 0.8rem 0.4rem 0.3rem; }
+
+  /* Leaflet builds popups at runtime, outside Astro's scoped styles. */
+  :global(.pm-pop) { display: flex; flex-direction: column; gap: 0.25rem; font-family: var(--font-body); min-width: 150px; }
+  :global(.pm-pop strong) { font-weight: 500; font-size: var(--fs-body); color: var(--ink); line-height: 1.25; }
+  :global(.pm-pop span) { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+  :global(.pm-pop a) { margin-top: 0.3rem; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--azure-deep); }
+  :global(.pm-pop a:hover) { color: var(--gold-deep); }
+  :global(.leaflet-popup-content-wrapper) { border-radius: var(--radius); box-shadow: var(--shadow); }
+  :global(.pmap .leaflet-interactive:focus) { outline: none; }
+  :global(.pmap .leaflet-bar) { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); box-shadow: none; }
+  :global(.pmap .leaflet-bar a) { color: var(--ink); background: var(--bg-elevated); border-bottom-color: var(--line); }
+  :global(.pmap .leaflet-bar a:first-child) { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  :global(.pmap .leaflet-bar a:last-child) { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  :global(.pmap .leaflet-control-attribution) { font-family: var(--font-body); color: var(--ink-muted); background: color-mix(in srgb, var(--bg) 85%, transparent); }
+  :global(.pmap .leaflet-control-attribution a) { color: var(--ink-soft); }
+  :global(.leaflet-tooltip) { font-family: var(--font-body); font-size: var(--fs-eyebrow); color: var(--ink); }
+</style>

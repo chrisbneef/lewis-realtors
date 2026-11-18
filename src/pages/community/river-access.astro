@@ -1,0 +1,347 @@
+---
+import Base from "../../layouts/Base.astro";
+import Crumbs from "../../components/Crumbs.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import FaqAccordion from "../../components/FaqAccordion.astro";
+import ParksMap from "../../components/ParksMap.astro";
+import ParkPhoto from "../../components/ParkPhoto.astro";
+import PhotoCredit from "../../components/PhotoCredit.astro";
+import site from "../../data/site.json";
+import { parksWith, parkBySlug, checkedLabel, checkedIso, listNames, riverMapPoint, numberWord } from "../../lib/parks.js";
+import { realEstateAgent, faqSchema, breadcrumb, itemList } from "../../lib/schema.js";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Community", path: "/community" },
+  { name: "River access", path: "/community/river-access" },
+];
+
+const river = parksWith("river");
+// A ramp card shows the photo marked as the ramp, or else the park's first photo.
+const rampPhoto = (p) => p.photos.find((ph) => ph.ramp) ?? p.photo;
+// The two river photographs we hold a license for, shown large.
+const riverPhotos = river.filter((p) => p.photo?.kind === "licensed");
+const ramps = parksWith("boat");
+const onRiver = (name) => river.filter((p) => p.river === name);
+const willamette = onRiver("Willamette");
+const tualatin = onRiver("Tualatin");
+const confluence = onRiver("Willamette and Tualatin");
+// Every river-access park must land in exactly one group below.
+if (willamette.length + tualatin.length + confluence.length !== river.length) {
+  throw new Error("A river-access park in parks.json has no `river` value, or one this page does not group.");
+}
+const riverLabel = (p) => `${p.river} River${p.river.includes(" and ") ? "s" : ""}`;
+
+const cedarIsland = parkBySlug("cedar-island");
+const fieldsBridge = parkBySlug("fields-bridge-park");
+const directions = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p.coord[1]},${p.coord[0]}`;
+const href = (p) => `/community/parks/${p.slug}`;
+
+const groups = [
+  { title: "On the Willamette River", parks: willamette },
+  { title: "On the Tualatin River", parks: tualatin },
+  { title: "Where the two rivers meet", parks: confluence },
+];
+
+const SRC = {
+  waterTrail: "https://westlinnoregon.gov/parksrec/willamette-river-water-trail",
+  riverGuide: "https://westlinnoregon.gov/maps/willamette-river-guide",
+  osmb: "https://www.oregon.gov/osmb/Pages/index.aspx",
+  odfw: "https://myodfw.com/",
+  parks: "https://westlinnoregon.gov/parksites",
+};
+
+const faq = [
+  {
+    q: "Where are the boat ramps in West Linn?",
+    a: `The City of West Linn lists ${ramps.length} boat ramps: ${ramps.map((p) => `${p.name} at ${p.address}`).join(" and ")}. Cedaroak is on the Willamette River. Bernert Landing is next to Willamette Park, where the Tualatin River meets the Willamette, and it has a dock system as well as the ramp.`,
+  },
+  {
+    q: "Which West Linn parks are on the Tualatin River?",
+    a: `${listNames(tualatin)} are on the Tualatin River. Willamette Park and Bernert Landing sit at the point where the Tualatin flows into the Willamette.`,
+  },
+  {
+    q: "Can you walk to Cedar Island?",
+    a: "Yes, for part of the year. The City of West Linn says a floating bridge from Mary S. Young Park gives pedestrian access to Cedar Island during spring, summer and fall. The island is a 14-acre park in the Willamette River, and boats can also reach it from the river or from the Cedaroak Boat Ramp.",
+  },
+  {
+    q: "Where can you fish in West Linn's parks?",
+    a: "The City of West Linn names fishing at four park sites: fishing platforms on Cedar Island, a fishing platform at Tualatin River Open Space, and fishing at Swiftshore Open Space and the Cedaroak Boat Ramp. Check the Oregon Department of Fish and Wildlife for licenses and current regulations.",
+  },
+  {
+    q: "Is West Linn on the Willamette River Water Trail?",
+    a: "Yes. The City of West Linn is a participating partner in the Willamette River Water Trail, which the City says is fully mapped from Eugene to Portland.",
+  },
+];
+
+const jsonLd = [
+  realEstateAgent(),
+  breadcrumb(trail),
+  itemList(
+    `River access parks in ${site.city}, ${site.state}`,
+    river.map((p) => ({ name: p.name, path: href(p) }))
+  ),
+  faqSchema(faq),
+];
+---
+
+<Base
+  title="West Linn River Access: Boat Ramps, Fishing and Paddling"
+  description={`Where to reach the Willamette and Tualatin rivers in West Linn: ${ramps.length} boat ramps and ${river.length} park sites with river access, mapped. Checked ${checkedLabel}.`}
+  jsonLd={jsonLd}
+>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </Fragment>
+
+  <section class="rv-hero">
+    <div class="wrap">
+      <Crumbs trail={trail} />
+      <div class="rv-hero-inner" data-reveal>
+        <p class="eyebrow">Boat ramps and river access</p>
+        <h1>Getting to the <span class="script">river</span> in West Linn.</h1>
+        <p class="rv-lead measure">
+          West Linn sits where the Tualatin River meets the Willamette. The City lists
+          {river.length} park sites with river access, and {ramps.length} of them have a
+          boat ramp: {listNames(ramps)}.
+        </p>
+        <p class="rv-note">
+          Facts from City of West Linn Parks and Recreation. Last checked <time datetime={checkedIso}>{checkedLabel}</time>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight rv-mapwrap">
+    <div class="wrap">
+      <ParksMap
+        points={river.map(riverMapPoint)}
+        tall
+        note={`The ${river.length} park sites the City of West Linn lists with river access. The ${ramps.length} solid dots are the boat ramps. Tap a dot for the park's name and page.`}
+      />
+    </div>
+  </section>
+
+  <section class="section section--cream" id="boat-ramps">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Boat ramps"
+        title={`${numberWord(ramps.length)} City boat <span class="script">ramps</span> at opposite ends of town.`}
+        lead="Cedaroak is the north ramp, on the Willamette. Bernert Landing is the south ramp, at the mouth of the Tualatin."
+      />
+      <div class="rv-ramps">
+        {ramps.map((p, i) => (
+          <article class="rv-ramp card" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+            {rampPhoto(p) && (
+              <figure class="rv-ramp-photo">
+                <img src={rampPhoto(p).small} alt={rampPhoto(p).alt} width="800" height="400" loading="lazy" decoding="async" />
+                <figcaption><PhotoCredit photo={rampPhoto(p)} /></figcaption>
+              </figure>
+            )}
+            <p class="rv-ramp-k">{riverLabel(p)}</p>
+            <h3 class="rv-ramp-name">{p.name}</h3>
+            <p class="rv-ramp-sum">{p.summary}</p>
+            <dl class="rv-ramp-facts">
+              <div><dt>Address</dt><dd>{p.address ? `${p.address}, West Linn` : "Not listed"}</dd></div>
+              <div><dt>Size</dt><dd>{p.acresLabel ?? "Not listed"}</dd></div>
+              <div><dt>Restrooms</dt><dd>{p.facets.includes("restroom") ? "Yes" : "None listed"}</dd></div>
+            </dl>
+            <div class="rv-ramp-foot">
+              <a class="btn btn--sky" href={directions(p)} target="_blank" rel="noopener noreferrer">Get directions</a>
+              <a class="link" href={href(p)}>Full details <span class="arrow">&rarr;</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="rv-fine">
+        Ramps can close for events. In 2026 the City closed Bernert Landing from July 9 to 12
+        for the West Linn Old Time Fair, so check the City's page before you tow a boat over.
+        For boating rules and permits, see the
+        <a href={SRC.osmb} target="_blank" rel="noopener noreferrer">Oregon State Marine Board</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="by-river">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="By river"
+        title={`Every park with river <span class="script">access</span>.`}
+        lead="The park sites the City lists with river access, sorted by which river each one is on."
+      />
+      <div class="rv-groups">
+        {groups.map((g) => (
+          <div class="rv-group" data-reveal>
+            <h3 class="rv-group-h">{g.title}</h3>
+            <ul role="list">
+              {g.parks.map((p) => (
+                <li>
+                  <a href={href(p)}>
+                    <span class="rv-item-name">{p.name}</span>
+                    <span class="rv-item-meta">{[p.kicker, p.acresLabel].filter(Boolean).join(" · ")}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {riverPhotos.length > 0 && (
+        <div class="rv-photos">
+          {riverPhotos.map((p) => (
+            <ParkPhoto photo={p.photo} name={{ slug: p.slug, label: p.name }} sizes="(max-width: 700px) 100vw, 600px" />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--cream" id="on-the-water">
+    <div class="wrap">
+      <SectionHead eyebrow="On the water" title={`Fishing, paddling and <span class="script">boating</span>.`} />
+      <div class="rv-ways">
+        <article class="rv-way" data-reveal>
+          <h3>Fishing</h3>
+          <p>
+            The City names fishing at four park sites. <a href="/community/parks/cedar-island">Cedar Island</a>
+            has fishing platforms, <a href="/community/parks/tualatin-river-open-space">Tualatin River Open Space</a>
+            has a fishing platform built with a Metro grant, and the City also lists fishing at
+            <a href="/community/parks/swiftshore-open-space">Swiftshore Open Space</a> and the
+            <a href="/community/parks/cedaroak-boat-ramp">Cedaroak Boat Ramp</a>. For licenses and
+            current regulations, check the
+            <a href={SRC.odfw} target="_blank" rel="noopener noreferrer">Oregon Department of Fish and Wildlife</a>.
+          </p>
+        </article>
+        <article class="rv-way" data-reveal style="--reveal-delay: 80ms">
+          <h3>Paddling</h3>
+          <p>
+            West Linn is a participating partner in the
+            <a href={SRC.waterTrail} target="_blank" rel="noopener noreferrer">Willamette River Water Trail</a>,
+            which the City says is fully mapped from Eugene to Portland. On the Tualatin, the City's
+            page for <a href={href(fieldsBridge)}>{fieldsBridge.name}</a> says its approved master
+            plan includes a canoe and kayak launch.
+          </p>
+        </article>
+        <article class="rv-way" data-reveal style="--reveal-delay: 160ms">
+          <h3>Boating</h3>
+          <p>
+            Launch at <a href="/community/parks/cedaroak-boat-ramp">Cedaroak</a> or
+            <a href="/community/parks/bernert-landing-boat-ramp">Bernert Landing</a>, which also has
+            a dock system. The City points boaters to the Oregon State Parks
+            <a href={SRC.riverGuide} target="_blank" rel="noopener noreferrer">Willamette River Guide</a>,
+            where the West Linn map is on page 28.
+          </p>
+        </article>
+        <article class="rv-way" data-reveal style="--reveal-delay: 240ms">
+          <h3>Cedar Island</h3>
+          <p>
+            <a href={href(cedarIsland)}>{cedarIsland.name}</a> is a 14-acre island park in the
+            Willamette with trails and fishing platforms. A floating bridge from
+            <a href="/community/parks/mary-s-young-park">Mary S. Young Park</a> is in place during
+            spring, summer and fall. Boats can reach it from the river or from Cedaroak.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap rv-q">
+      <div class="rv-q-head">
+        <SectionHead eyebrow="Good questions" title={`River access, <span class="script">answered</span>.`} />
+        <p class="rv-sources">
+          Sources: <a href={SRC.parks} target="_blank" rel="noopener noreferrer">City of West Linn, park sites list</a>
+          and each park's City page; <a href={SRC.waterTrail} target="_blank" rel="noopener noreferrer">City of West Linn, Willamette River Water Trail</a>;
+          <a href={SRC.riverGuide} target="_blank" rel="noopener noreferrer">City of West Linn, Willamette River Guide</a>.
+          Last checked {checkedLabel}. River conditions and closures change, so confirm before you go.
+        </p>
+      </div>
+      <FaqAccordion items={faq} />
+    </div>
+  </section>
+
+  <section class="section--tight section--ink">
+    <div class="wrap rv-cta" data-reveal>
+      <div>
+        <p class="eyebrow">Living near the water</p>
+        <h2>Thinking about a home by the river?</h2>
+        <p class="rv-cta-lead">
+          Waterfront homes come with their own questions, from flood zones to docks. We wrote
+          those down too.
+        </p>
+      </div>
+      <div class="rv-cta-actions">
+        <a class="btn btn--gold btn--lg" href="/blog/buying-waterfront-home-west-linn">Waterfront buying guide</a>
+        <a class="link" href="/community/parks">All West Linn parks <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rv-hero { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1rem, 0.5rem + 1.5vw, 2rem); }
+  .rv-hero-inner { max-width: 62ch; }
+  .rv-hero h1 { font-size: clamp(2.6rem, 1.8rem + 4vw, 5rem); margin-top: 1rem; text-wrap: balance; }
+  :global(.sec-title) { text-wrap: balance; }
+  :global(.rv-hero h1 .script) { font-size: 1.15em; line-height: 0.85; display: inline-block; }
+  .rv-lead { margin-top: 1.4rem; font-size: var(--fs-lead); color: var(--ink-soft); font-weight: 300; }
+  .rv-note { margin-top: 1rem; font-size: var(--fs-eyebrow); color: var(--ink-muted); }
+  .rv-mapwrap { padding-top: clamp(1rem, 0.5rem + 1.5vw, 2rem); }
+
+  .rv-ramps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.6rem; }
+  .rv-ramp { display: flex; flex-direction: column; gap: 0.8rem; padding: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem); min-width: 0; }
+  .rv-ramp-photo { margin: 0 0 0.6rem; }
+  .rv-ramp-photo img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-sm); }
+  .rv-ramp-photo figcaption { margin-top: 0.5rem; font-size: var(--fs-eyebrow); }
+  .rv-ramp-k { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--azure-deep); }
+  .rv-ramp-name { font-size: var(--fs-h3); line-height: 1.12; }
+  .rv-ramp-sum { color: var(--ink-soft); flex-grow: 1; }
+  .rv-ramp-facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1rem; margin: 0.6rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .rv-ramp-facts dt { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
+  .rv-ramp-facts dd { margin: 0.35rem 0 0; color: var(--ink); }
+  .rv-ramp-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; margin-top: 0.8rem; }
+  .rv-fine { margin-top: 1.8rem; font-size: var(--fs-eyebrow); color: var(--ink-soft); max-width: 64ch; }
+
+  .rv-photos {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+    --pphoto-ratio: 3 / 2;
+  }
+  .rv-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem 3rem; margin-top: 2.6rem; }
+  .rv-group { border-top: 1px solid var(--line-strong); padding-top: 1.1rem; min-width: 0; }
+  .rv-group-h { font-family: var(--font-body); font-size: 0.66rem; font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--azure-deep); margin-bottom: 0.4rem; }
+  .rv-group li { border-bottom: 1px solid var(--line); }
+  .rv-group a { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.95rem 0; transition: transform var(--dur) var(--ease); }
+  .rv-group a:hover { transform: translateX(0.5rem); }
+  .rv-item-name { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.15; }
+  .rv-group a:hover .rv-item-name { color: var(--gold-deep); }
+  .rv-item-meta { font-size: var(--fs-eyebrow); color: var(--ink-muted); }
+
+  .rv-ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4rem 3.5rem; margin-top: 2.6rem; }
+  .rv-way { border-top: 1px solid var(--line-strong); padding-top: 1.2rem; min-width: 0; }
+  .rv-way h3 { font-size: var(--fs-h3); }
+  .rv-way p { margin-top: 0.8rem; color: var(--ink-soft); max-width: 58ch; }
+  .rv-way a, .rv-fine a, .rv-sources a { text-decoration: underline; text-underline-offset: 2px; }
+  .rv-way a:hover, .rv-fine a:hover, .rv-sources a:hover { color: var(--gold-deep); }
+
+  .rv-q { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
+  .rv-q-head { min-width: 0; }
+  .rv-sources { margin-top: 1.6rem; font-size: var(--fs-eyebrow); line-height: 1.7; color: var(--ink-muted); max-width: 46ch; }
+
+  .rv-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .rv-cta h2 { margin-top: 0.5rem; }
+  .rv-cta-lead { color: var(--ink-onDark-soft); margin-top: 0.8rem; max-width: 50ch; }
+  .rv-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+
+  @media (max-width: 900px) {
+    .rv-ways, .rv-q { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .rv-ramp-facts { grid-template-columns: 1fr 1fr; }
+  }
+</style>

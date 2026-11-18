@@ -15,3 +15,6 @@ dist/
 .DS_Store
 *.log
 _footage/
+
+# City of West Linn park photos, staged pending written permission (repo is public)
+reference/park-photos-city/

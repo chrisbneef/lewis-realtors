@@ -1,0 +1,318 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import SectionHead from "../../../components/SectionHead.astro";
+import ParksMap from "../../../components/ParksMap.astro";
+import ParkCard from "../../../components/ParkCard.astro";
+import ParkGallery from "../../../components/ParkGallery.astro";
+import boundaries from "../../../data/neighborhood-boundaries.json";
+import {
+  parks, nearestParks, citywide, checkedLabel, checkedIso, listNames, mapPoint,
+} from "../../../lib/parks.js";
+import { realEstateAgent, parkSchema, breadcrumb } from "../../../lib/schema.js";
+
+export function getStaticPaths() {
+  return parks.map((park) => ({ params: { slug: park.slug }, props: { park } }));
+}
+
+const { park } = Astro.props;
+const has = (tag) => park.tags.includes(tag);
+const hasFacet = (id) => park.facets.includes(id);
+const hasDetail = (label) => park.details.some((d) => d.label === label);
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Community", path: "/community" },
+  { name: "Parks", path: "/community/parks" },
+  { name: park.name, path: `/community/parks/${park.slug}` },
+];
+
+const PARKS_PHONE = "503-557-4700";
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${park.coord[1]},${park.coord[0]}`;
+
+const dogsShort = {
+  leash: "On leash",
+  "off-leash-area": "Off-leash area",
+  none: "Not allowed",
+  discouraged: "Leave at home",
+}[park.dogs];
+// "Trails" and "Paths" are separate City tags; a paved path is not a trail.
+const listed = park.groups.flatMap((g) => g.items);
+const trailsVal = listed.includes("Trails") ? "Yes" : listed.includes("Paths") ? "Paths only" : "Not listed";
+// A value the City does not publish is shown as pending (a dashed pill), never
+// set in the same confident type as a real figure.
+const UNKNOWN = "Not listed";
+const glance = [
+  { label: "Size", val: park.acresLabel ?? UNKNOWN },
+  { label: "Restrooms", val: park.restrooms ?? (hasFacet("restroom") ? "Yes" : UNKNOWN) },
+  { label: "Trails", val: trailsVal },
+  { label: "Dogs", val: dogsShort },
+];
+
+// Rules that apply to every City park, shown only where the park has no note
+// of its own under the same label.
+const rows = [];
+if (!hasDetail("Hours")) {
+  const courts = (hasFacet("courts") || park.pickleball) && !hasDetail("Courts");
+  rows.push({ label: "Hours", text: `${citywide.hours}${courts ? ` ${citywide.courts}` : ""}` });
+}
+if (!hasDetail("Dogs")) {
+  rows.push({
+    label: "Dogs",
+    text: park.dogs === "discouraged"
+      ? `${park.managedBy ?? "The City"} asks visitors to leave dogs at home here.`
+      : park.dogs === "none"
+        ? "Dogs are not allowed here."
+        : "Dogs are welcome on a leash. Please pick up after your pet.",
+  });
+}
+rows.push(...park.details);
+if (hasFacet("spray")) {
+  rows.push({ label: "Spray pad", text: `${citywide.sprayPads} Dogs, bicycles, skateboards and scooters are not allowed on the spray pads.` });
+}
+if (has("Covered Picnic Shelter") && (has("Reservable Area") || park.reservable) && !hasDetail("Events on hold")) {
+  rows.push({
+    label: "Reservations",
+    text: "Shelters here can be reserved through the City for dates between April 1 and September 30. Outside those dates it is first come, first served.",
+    link: { label: "City shelter reservations", url: "https://westlinnoregon.gov/parksrec/park-shelter-reservations" },
+  });
+}
+rows.push({
+  label: "Accessibility",
+  text: has("Handicap Accessible")
+    ? `The City lists this park as accessible. For specifics on paths, parking and restrooms, call West Linn Parks and Recreation at ${PARKS_PHONE}.`
+    : `The City's listing does not include accessible features for this site. Call West Linn Parks and Recreation at ${PARKS_PHONE} to ask about access.`,
+});
+
+const near = nearestParks(park, 3);
+const bound = park.boundary ? boundaries.neighborhoods[park.boundary] : null;
+const hoodCards = [...park.hoods, ...park.nearHoods].slice(0, 4);
+const nearLine = (lead) =>
+  park.nearHoods.length
+    ? ` ${lead} ${park.nearHoods.length === 1 ? "neighborhood is" : "neighborhoods are"} ${listNames(park.nearHoods)}.`
+    : "";
+const hoodLine = park.hoods.length
+  ? `${park.name} sits inside the official ${listNames(park.hoods)} neighborhood boundary.${nearLine("The next closest")}`
+  : `${park.name} sits outside the mapped neighborhood association boundaries.${nearLine("The closest")}`;
+
+const jsonLd = [realEstateAgent(), parkSchema(park), breadcrumb(trail)];
+---
+
+<Base
+  title={`${park.name}, West Linn: Amenities, Map and What to Know`}
+  description={`${park.summary} Amenities, rules, directions and nearby neighborhoods, checked ${checkedLabel}.`}
+  jsonLd={jsonLd}
+>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </Fragment>
+
+  <section class="pk-hero">
+    <div class="wrap">
+      <Crumbs trail={trail} />
+      <div class="pk-hero-grid">
+        <div class="pk-copy" data-reveal>
+          <p class="eyebrow">{park.kicker}</p>
+          <h1>{park.name}</h1>
+          <p class="pk-lead measure">{park.summary}</p>
+          <ul class="pk-pills" role="list">
+            {park.hoods.length > 0 && <li class="pill pill--azure">In {park.hoods[0].name}</li>}
+            {park.river && <li class="pill pill--azure">{park.river} River{park.river.includes(" and ") ? "s" : ""}</li>}
+            {park.pickleball && <li class="pill pill--azure">Pickleball</li>}
+            {park.managedBy && <li class="pill pill--gold">{park.managedBy}</li>}
+          </ul>
+          {!park.noDirections && (
+            <div class="pk-actions">
+              <a class="btn btn--sky" href={directions} target="_blank" rel="noopener noreferrer">Get directions</a>
+            </div>
+          )}
+        </div>
+        <div class="pk-map" data-reveal style="--reveal-delay: 120ms">
+          <ParksMap
+            points={parks.map(mapPoint)}
+            focus={park.slug}
+            boundary={bound?.display ?? null}
+            note={`${park.address ? `${park.address}, West Linn, OR 97068. ` : ""}Location from the ${park.coordSource}.`}
+          />
+        </div>
+      </div>
+
+      <dl class="pk-glance" data-reveal>
+        {glance.map((g) => (
+          <div class="pk-glance-cell">
+            <dt>{g.label}</dt>
+            <dd>{g.val === UNKNOWN ? <span class="pill pill--placeholder">Not listed by the City</span> : g.val}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {park.photos.length > 0 && (
+        <div class="pk-photo">
+          <ParkGallery photos={park.photos} tall={park.tallPhotos} />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="What is here"
+        title={`What you will find <span class="script">here</span>.`}
+        lead={`These are the amenities the City of West Linn lists for ${park.name}.`}
+      />
+      <div class="pk-groups">
+        {park.groups.map((g) => (
+          <div class="pk-group" data-reveal>
+            <h3 class="pk-group-h">{g.title}</h3>
+            <ul role="list">
+              {g.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pk-know">
+      <div class="pk-know-head">
+        <SectionHead eyebrow="Good to know" title={`Before you <span class="script">go</span>.`} />
+        <p class="pk-source">
+          Source: <a href={park.cityUrl} target="_blank" rel="noopener noreferrer">City of West Linn, {park.name}</a>
+          and the City's <a href="https://westlinnoregon.gov/parksrec/park-rules" target="_blank" rel="noopener noreferrer">park rules</a>.
+          Last checked <time datetime={checkedIso}>{checkedLabel}</time>. Closures and rules change, so confirm with the City before you go.
+        </p>
+        {park.links.length > 0 && (
+          <ul class="pk-links" role="list">
+            {park.links.map((l) => (
+              <li><a class="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <span class="arrow">&rarr;</span></a></li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <dl class="pk-rows">
+        {rows.map((r) => (
+          <div class="pk-row">
+            <dt>{r.label}</dt>
+            <dd>
+              {r.text}
+              {r.link && <>{" "}<a href={r.link.url} target="_blank" rel="noopener noreferrer">{r.link.label}</a>.</>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Around the park"
+        title={`Nearby <span class="script">neighborhoods</span> and parks.`}
+        lead={hoodLine}
+      />
+      {hoodCards.length > 0 && (
+        <div class="pk-hoods">
+          {hoodCards.map((h, i) => (
+            <a class="pk-hood card" href={`/neighborhoods/${h.slug}`} data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+              <span class="pk-hood-k">{i < park.hoods.length ? "This park's neighborhood" : "Nearby neighborhood"}</span>
+              <span class="pk-hood-name">{h.name}</span>
+              <span class="link">Neighborhood guide <span class="arrow">&rarr;</span></span>
+            </a>
+          ))}
+        </div>
+      )}
+      <p class="pk-sub eyebrow">Closest parks</p>
+      <div class="pk-near">
+        {near.map((n) => <ParkCard park={n.park} miles={n.miles} />)}
+      </div>
+      <p class="pk-fine">
+        Neighborhoods are matched to the park's map point using official Oregon Metro boundaries.
+        Distances are straight lines between map points, not walking or driving routes.
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight section--ink">
+    <div class="wrap pk-cta" data-reveal>
+      <div>
+        <p class="eyebrow">Keep exploring</p>
+        <h2>See all {parks.length} West Linn parks on one map.</h2>
+      </div>
+      <div class="pk-cta-actions">
+        <a class="btn btn--gold btn--lg" href="/community/parks">All West Linn parks</a>
+        <a class="link" href="/community/river-access">River access guide <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pk-hero { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .pk-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 1rem + 4vw, 4rem); align-items: center; }
+  .pk-copy, .pk-map { min-width: 0; }
+  .pk-hero h1 { font-size: clamp(2.6rem, 1.8rem + 4vw, 5rem); margin-top: 1rem; text-wrap: balance; }
+  :global(.sec-title) { text-wrap: balance; }
+  .pk-lead { margin-top: 1.4rem; font-size: var(--fs-lead); color: var(--ink-soft); font-weight: 300; }
+  .pk-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .pk-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; margin-top: 2rem; }
+
+  /* At a glance: one hairline-ruled row, like the data line under a field-guide entry. */
+  .pk-glance {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-block: 1px solid var(--line-strong);
+  }
+  .pk-glance-cell { padding: 1.2rem 1.2rem 1.3rem; border-left: 1px solid var(--line); min-width: 0; }
+  .pk-glance-cell:first-child { border-left: 0; padding-left: 0; }
+  .pk-glance dt { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
+  .pk-glance dd { margin: 0.5rem 0 0; font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.1; color: var(--azure-deep); }
+  .pk-glance dd .pill { font-family: var(--font-body); line-height: 1.4; margin-top: 0.35rem; }
+
+  .pk-photo { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+
+  .pk-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2rem 2.5rem; margin-top: 2.6rem; }
+  .pk-group { border-top: 1px solid var(--line-strong); padding-top: 1.1rem; }
+  .pk-group-h { font-family: var(--font-body); font-size: 0.66rem; font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--gold-deep); margin-bottom: 0.9rem; }
+  .pk-group li { padding: 0.5rem 0 0.5rem 1.4rem; position: relative; border-bottom: 1px solid var(--line); }
+  .pk-group li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 7px; height: 7px; border-radius: 50%; background: var(--grad-azure); }
+
+  .pk-know { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
+  .pk-know-head { min-width: 0; }
+  .pk-source { margin-top: 1.6rem; font-size: var(--fs-eyebrow); line-height: 1.7; color: var(--ink-muted); max-width: 46ch; }
+  .pk-source a, .pk-row dd a { text-decoration: underline; text-underline-offset: 2px; }
+  .pk-source a:hover, .pk-row dd a:hover { color: var(--gold-deep); }
+  .pk-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; margin-top: 1.6rem; }
+  .pk-rows { margin: 0; border-top: 1px solid var(--line-strong); min-width: 0; }
+  .pk-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  .pk-row dt { font-size: 0.66rem; font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--gold-deep); padding-top: 0.35em; }
+  .pk-row dd { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+
+  .pk-hoods { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 2.4rem; }
+  .pk-hood { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; min-width: 0; }
+  .pk-hood-k { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--azure-deep); }
+  .pk-hood-name { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.12; flex-grow: 1; margin-bottom: 0.6rem; }
+  .pk-sub { margin: 3rem 0 1.2rem; }
+  .pk-near { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; }
+  .pk-fine { margin-top: 1.6rem; font-size: var(--fs-eyebrow); color: var(--ink-soft); max-width: 64ch; }
+
+  .pk-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .pk-cta h2 { margin-top: 0.5rem; max-width: 20ch; }
+  .pk-cta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+
+  @media (max-width: 900px) {
+    .pk-hero-grid, .pk-know { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .pk-glance { grid-template-columns: 1fr 1fr; }
+    .pk-glance-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+    .pk-glance-cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .pk-row { grid-template-columns: 1fr; gap: 0.35rem; }
+  }
+</style>

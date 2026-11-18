@@ -1,0 +1,26 @@
+---
+// Who took a photo and where it came from. Always rendered with the image.
+// A licensed photo names its license; a City photo credits the City and links
+// to the City page it came from. Every link opens in a new tab.
+const { photo } = Astro.props;
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<span class="pcredit">
+  {photo.kind === "licensed" ? (
+    <>
+      Photo: {photo.title && `“${photo.title}” by `}{photo.credit}.
+      <a href={photo.licenseUrl} {...ext}>{photo.license}</a>, via
+      <a href={photo.sourceUrl} {...ext}>Wikimedia Commons</a>.
+      {photo.changes && `${photo.changes}.`}
+    </>
+  ) : (
+    <>Photo: <a href={photo.sourceUrl} {...ext}>{photo.credit}</a>.</>
+  )}
+</span>
+
+<style>
+  .pcredit { color: var(--ink-muted); }
+  .pcredit a { text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .pcredit a:hover { color: var(--gold-deep); }
+</style>

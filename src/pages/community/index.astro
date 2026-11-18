@@ -1,0 +1,192 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import ParkCard from "../../components/ParkCard.astro";
+import PostCard from "../../components/PostCard.astro";
+import site from "../../data/site.json";
+import { getCollection } from "astro:content";
+import { parks, parksWith, checkedLabel, cityListUrl, hasCityPhotos } from "../../lib/parks.js";
+import { realEstateAgent, breadcrumb, itemList } from "../../lib/schema.js";
+
+const river = parksWith("river");
+const ramps = parksWith("boat");
+
+// The hub's contents page. A section with an href is open; one without is
+// still being written and shows as pending, never as a dead link.
+const sections = [
+  {
+    title: "Parks",
+    href: "/community/parks",
+    text: `All ${parks.length} park sites on the City's list, each with a map, its amenities, the rules, and the neighborhoods around it.`,
+  },
+  {
+    title: "River access",
+    href: "/community/river-access",
+    text: `The ${ramps.length} boat ramps and ${river.length} park sites that reach the Willamette and Tualatin rivers, with fishing and paddling notes.`,
+  },
+  { title: "Community events", text: "The fairs, concerts, markets and holiday traditions that come back every year, month by month." },
+  { title: "Community resources", text: "The library, City Hall, utilities, and the other places a new resident needs in the first month." },
+  { title: "Trails and hiking", text: "Trail by trail: length, elevation, surface, and where dogs are welcome." },
+  { title: "Schools", text: "Each school serving West Linn, with programs and the neighborhoods it serves." },
+  { title: "Restaurants and coffee", text: "Local favorites, sorted by the kind of outing you have in mind." },
+  {
+    title: "Local pros",
+    href: "/local-pros",
+    text: "The West Linn professionals we know, trust and refer, from lenders to wellness.",
+  },
+];
+const open = sections.filter((s) => s.href);
+
+const featured = parks.filter((p) => p.featured).sort((a, b) => (b.acres ?? 0) - (a.acres ?? 0)).slice(0, 6);
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.theme === "lifestyle"))
+  .sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime())
+  .slice(0, 3);
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Community", path: "/community" },
+];
+const jsonLd = [
+  realEstateAgent(),
+  breadcrumb(trail),
+  itemList(`${site.city} Community Hub`, open.map((s) => ({ name: s.title, path: s.href }))),
+];
+---
+
+<Base
+  title="West Linn Community Hub: Parks, River Access and Local Life"
+  description={`A local guide to living in West Linn, Oregon: all ${parks.length} city park sites, boat ramps and river access, and the people and places worth knowing. Every fact sourced.`}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    crumb="Community"
+    eyebrow="West Linn community hub"
+    title={`What it is like to <span class="script">live</span> here.`}
+    lead="A local reference to the parks, rivers and everyday places that make West Linn home. We are building it one section at a time, and every fact is checked against its source."
+  />
+
+  <section class="section--tight ch-contents-wrap">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>In this guide</p>
+      <ol class="ch-contents" role="list">
+        {sections.map((s, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          const body = (
+            <>
+              <span class="ch-num" aria-hidden="true">{num}</span>
+              <span class="ch-main">
+                <span class="ch-title">{s.title}</span>
+                <span class="ch-text">{s.text}</span>
+              </span>
+              <span class="ch-status">
+                {s.href
+                  ? <span class="link">Open <span class="arrow">&rarr;</span></span>
+                  : <span class="pill pill--placeholder">Coming soon</span>}
+              </span>
+            </>
+          );
+          return (
+            <li data-reveal style={`--reveal-delay: ${i * 50}ms`}>
+              {s.href
+                ? <a class="ch-row" href={s.href}>{body}</a>
+                : <div class="ch-row ch-row--pending">{body}</div>}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Start here"
+        title={`Six parks worth knowing <span class="script">first</span>.`}
+        lead={`Six of the larger parks to begin with, starting with ${featured[0].name} at ${featured[0].acresLabel.toLowerCase()}. The City of West Linn has more than 600 acres of park land, and the facts here were last checked ${checkedLabel}.`}
+      />
+      <div class="ch-parks">
+        {featured.map((p) => <ParkCard park={p} />)}
+      </div>
+      <p class="ch-more"><a class="btn btn--sky" href="/community/parks">See all {parks.length} parks on the map</a></p>
+      {hasCityPhotos && (
+        <p class="ch-credit">
+          Photos: <a href={cityListUrl} target="_blank" rel="noopener noreferrer">City of West Linn</a>,
+          except where another photographer is credited on the park's page.
+        </p>
+      )}
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <SectionHead
+          eyebrow="From the Journal"
+          title={`Local life, in <span class="script">longer</span> form.`}
+        />
+        <div class="ch-posts">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section--tight section--ink">
+    <div class="wrap ch-cta" data-reveal>
+      <div>
+        <p class="eyebrow">Help us get it right</p>
+        <h2>Know a place we should add?</h2>
+        <p class="ch-cta-lead">
+          This guide is written for neighbors, and neighbors know things a map does not. Tell us
+          what we missed, or what has changed.
+        </p>
+      </div>
+      <a class="btn btn--gold btn--lg" href="/contact">Tell us about it</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  :global(.sec-title) { text-wrap: balance; }
+  .ch-contents-wrap { padding-top: clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
+  .ch-contents { margin: 1.4rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+  .ch-contents li { border-bottom: 1px solid var(--line); }
+  .ch-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    padding: clamp(1.2rem, 0.9rem + 1vw, 1.9rem) 0;
+  }
+  /* Only the title block slides on hover, so "Open" stays inside the column. */
+  a.ch-row:hover .ch-main { transform: translateX(0.5rem); }
+  /* Gold, not sky: these are chapter numbers, not places or data. */
+  .ch-num { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1; color: var(--gold-deep); }
+  .ch-main { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; transition: transform var(--dur) var(--ease); }
+  .ch-title { font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.04; }
+  a.ch-row:hover .ch-title { color: var(--gold-deep); }
+  .ch-text { color: var(--ink-soft); max-width: 62ch; }
+  .ch-status { justify-self: end; white-space: nowrap; }
+
+  /* Pending sections stay readable but clearly unfinished: muted, no link. */
+  .ch-row--pending .ch-num, .ch-row--pending .ch-title { color: var(--ink-muted); }
+  .ch-row--pending .ch-text { color: var(--ink-muted); }
+
+  .ch-parks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 2.6rem; }
+  .ch-more { margin-top: 2.2rem; }
+  .ch-credit { margin-top: 1.4rem; font-size: var(--fs-eyebrow); color: var(--ink-soft); }
+  .ch-credit a { text-decoration: underline; text-underline-offset: 2px; }
+  .ch-credit a:hover { color: var(--gold-deep); }
+  .ch-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.6rem; }
+
+  .ch-cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .ch-cta h2 { margin-top: 0.5rem; }
+  .ch-cta-lead { color: var(--ink-onDark-soft); margin-top: 0.8rem; max-width: 54ch; }
+
+  @media (max-width: 640px) {
+    .ch-row { grid-template-columns: 2.8rem minmax(0, 1fr); }
+    .ch-status { grid-column: 2; justify-self: start; }
+  }
+</style>

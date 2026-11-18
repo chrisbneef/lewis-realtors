@@ -1,0 +1,303 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Crumbs from "../../../components/Crumbs.astro";
+import SectionHead from "../../../components/SectionHead.astro";
+import FaqAccordion from "../../../components/FaqAccordion.astro";
+import ParksMap from "../../../components/ParksMap.astro";
+import ParkCard from "../../../components/ParkCard.astro";
+import site from "../../../data/site.json";
+import {
+  parks, parksWith, parkBySlug, FACETS, citywide, parkSources, cityListUrl, hasCityPhotos, checkedLabel, checkedIso, listNames, mapPoint,
+} from "../../../lib/parks.js";
+import { realEstateAgent, faqSchema, breadcrumb, itemList } from "../../../lib/schema.js";
+
+const trail = [
+  { name: "Home", path: "/" },
+  { name: "Community", path: "/community" },
+  { name: "Parks", path: "/community/parks" },
+];
+
+// Named outright: the lead describes this park's forest and river, not just "the biggest".
+const msy = parkBySlug("mary-s-young-park");
+const river = parksWith("river");
+const ramps = parksWith("boat");
+const spray = parksWith("spray");
+const pickle = parksWith("pickleball");
+const usedFacets = FACETS.filter((f) => parksWith(f.id).length > 0);
+
+const stats = [
+  { val: parks.length, label: "Park sites on the City's list" },
+  { val: "600+", label: "Acres of City park land" },
+  { val: river.length, label: "Sites with river access" },
+  { val: spray.length, label: "Spray pads" },
+];
+
+// Each answer stands on its own, so it can be quoted without the question.
+const faq = [
+  {
+    q: "Where can dogs be off leash in West Linn?",
+    a: "Mary S. Young Park has the only designated off-leash dog areas in a West Linn city park. Everywhere else dogs must be on a leash, and dogs are not allowed at the White Oak Savanna. At Camassia Nature Preserve, which The Nature Conservancy owns, visitors are asked to leave dogs at home.",
+  },
+  {
+    q: "Where are the pickleball courts in West Linn?",
+    a: `West Linn has outdoor pickleball at ${pickle.length} city parks. ${pickle.map((p) => `${p.name}: ${p.pickleball.charAt(0).toLowerCase()}${p.pickleball.slice(1)}.`).join(" ")} Courts are open from 8 am to dusk. The City does not allow pickleball at Skyline Ridge Park.`,
+  },
+  {
+    q: "Which West Linn parks have spray pads?",
+    a: `${spray.length} West Linn parks have a spray pad: ${listNames(spray)}. ${citywide.sprayPads}`,
+  },
+  {
+    q: "Where can I launch a boat in West Linn?",
+    a: `The City of West Linn lists ${ramps.length} boat ramps: ${ramps.map((p) => `${p.name} at ${p.address}`).join(" and ")}. Cedaroak is on the Willamette River. Bernert Landing is next to Willamette Park, where the Tualatin River meets the Willamette.`,
+  },
+  {
+    q: "What time do West Linn parks open and close?",
+    a: `${citywide.hours} ${citywide.courts} The West Linn Skate Park at Tanner Creek Park is open from 9 am to 8 pm or dusk, whichever comes first.`,
+  },
+  {
+    q: "Which West Linn park shelters can be reserved?",
+    a: citywide.shelters,
+  },
+];
+
+const jsonLd = [
+  realEstateAgent(),
+  breadcrumb(trail),
+  itemList(
+    `Parks in ${site.city}, ${site.state}`,
+    parks.map((p) => ({ name: p.name, path: `/community/parks/${p.slug}` }))
+  ),
+  faqSchema(faq),
+];
+---
+
+<Base
+  title={`West Linn Parks: All ${parks.length}, With Maps and Amenities`}
+  description={`Every park on the City of West Linn's list: ${parks.length} sites, with maps, amenities, river access, dog rules, pickleball courts, and spray pads. Checked ${checkedLabel}.`}
+  jsonLd={jsonLd}
+>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </Fragment>
+
+  <section class="ph">
+    <div class="wrap">
+      <Crumbs trail={trail} />
+      <div class="ph-grid">
+        <div class="ph-copy" data-reveal>
+          <p class="eyebrow">Parks and river access</p>
+          <h1>Every West Linn <span class="script">park</span> in one place.</h1>
+          <p class="ph-lead measure">
+            The City of West Linn lists {parks.length} park sites and has more than 600 acres
+            of park land. They run from {msy.name}, {msy.acresLabel.toLowerCase()} of forest
+            on the Willamette River, down to a tot lot of a tenth of an acre.
+            {river.length} sites have river access and {ramps.length} have a boat ramp.
+          </p>
+          <p class="ph-note">
+            Facts from City of West Linn Parks and Recreation. Last checked <time datetime={checkedIso}>{checkedLabel}</time>.
+          </p>
+        </div>
+        <ul class="ph-stats" role="list" data-reveal style="--reveal-delay: 120ms">
+          {stats.map((s) => (
+            <li><span class="ph-stat-val">{s.val}</span><span class="ph-stat-label">{s.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight ph-mapwrap">
+    <div class="wrap">
+      <ParksMap
+        points={parks.map(mapPoint)}
+        tall
+        note="Park locations from the City of West Linn park list. A few are placed from the City's street address. Tap a dot for the park's name and page."
+      />
+    </div>
+  </section>
+
+  <section class="section section--cream" id="all-parks">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="The full list"
+        title={`Find a park by what you <span class="script">need</span>.`}
+        lead="Pick one thing you want, or search by name. The amenities come from the City's page for each park."
+      />
+
+      <div class="pf-toolbar" data-park-toolbar hidden>
+        <label class="pf-search">
+          <span class="visually-hidden">Search parks by name</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input class="input" type="search" placeholder="Search by park name" data-park-search />
+        </label>
+        <div class="pf-chips" data-park-chips role="group" aria-label="Filter parks by amenity">
+          <button class="pf-chip is-active" type="button" data-facet="all" aria-pressed="true">All {parks.length}</button>
+          {usedFacets.map((f) => (
+            <button class="pf-chip" type="button" data-facet={f.id} aria-pressed="false">
+              {f.label} <span class="pf-chip-n">{parksWith(f.id).length}</span>
+            </button>
+          ))}
+        </div>
+        <p class="pf-count" data-park-count aria-live="polite">Showing all {parks.length} parks</p>
+      </div>
+
+      <div class="pf-grid" data-park-grid>
+        {parks.map((p) => <ParkCard park={p} />)}
+      </div>
+      <p class="pf-empty" data-park-empty hidden>No park matches that yet. Clear the search or pick another filter.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pq">
+      <div class="pq-head">
+        <SectionHead eyebrow="Good questions" title={`Park rules and <span class="script">where</span> to go.`} />
+        <p class="pq-sources">
+          Sources:{" "}
+          {parkSources.map((src, i) => (
+            <>{i > 0 && "; "}<a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></>
+          ))}. Last checked {checkedLabel}. Hours, closures and rules change, so confirm with the City before you go.
+        </p>
+        {hasCityPhotos && (
+          <p class="pq-sources">
+            Photos: <a href={cityListUrl} target="_blank" rel="noopener noreferrer">City of West Linn</a>,
+            except where another photographer is credited on the park's page.
+          </p>
+        )}
+      </div>
+      <FaqAccordion items={faq} />
+    </div>
+  </section>
+
+  <section class="section--tight section--ink">
+    <div class="wrap pcta" data-reveal>
+      <div>
+        <p class="eyebrow">Parks and homes</p>
+        <h2>Want the parks you would use near the homes you would tour?</h2>
+        <p class="pcta-lead">
+          Every park page lists the neighborhoods around it. Start with a park, or
+          go straight to the water.
+        </p>
+      </div>
+      <div class="pcta-actions">
+        <a class="btn btn--gold btn--lg" href="/community/river-access">River access guide</a>
+        <a class="link" href="/#neighborhoods">Browse neighborhoods <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const grid = document.querySelector("[data-park-grid]");
+  if (grid) {
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-park-chips] .pf-chip"));
+    const search = document.querySelector<HTMLInputElement>("[data-park-search]");
+    const empty = document.querySelector<HTMLElement>("[data-park-empty]");
+    const count = document.querySelector<HTMLElement>("[data-park-count]");
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-park]"));
+    let facet = "all";
+    // The filter needs this script, so the toolbar stays hidden without it.
+    document.querySelector<HTMLElement>("[data-park-toolbar]")?.removeAttribute("hidden");
+
+    const apply = () => {
+      const term = (search?.value ?? "").trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const facetOk = facet === "all" || (card.dataset.facets ?? "").split(" ").includes(facet);
+        const termOk = !term || (card.dataset.name ?? "").includes(term);
+        card.hidden = !(facetOk && termOk);
+        if (!card.hidden) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+      if (count) {
+        count.textContent =
+          shown === cards.length ? `Showing all ${cards.length} parks` : `Showing ${shown} of ${cards.length} parks`;
+      }
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => {
+          c.classList.remove("is-active");
+          c.setAttribute("aria-pressed", "false");
+        });
+        chip.classList.add("is-active");
+        chip.setAttribute("aria-pressed", "true");
+        facet = chip.dataset.facet ?? "all";
+        apply();
+      });
+    });
+    search?.addEventListener("input", apply);
+  }
+</script>
+
+<style>
+  .ph { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(1rem, 0.5rem + 1.5vw, 2rem); }
+  .ph-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: end; }
+  .ph-copy, .ph-stats { min-width: 0; }
+  .ph h1 { font-size: clamp(2.6rem, 1.8rem + 4vw, 5rem); margin-top: 1rem; text-wrap: balance; }
+  :global(.sec-title) { text-wrap: balance; }
+  :global(.ph h1 .script) { font-size: 1.15em; line-height: 0.85; display: inline-block; }
+  .ph-lead { margin-top: 1.4rem; font-size: var(--fs-lead); color: var(--ink-soft); font-weight: 300; }
+  .ph-note { margin-top: 1rem; font-size: var(--fs-eyebrow); color: var(--ink-muted); }
+
+  /* The stat column reads like a field-guide margin: hairlines, big numerals. */
+  .ph-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-strong); }
+  .ph-stats li { padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+  .ph-stats li:nth-child(odd) { padding-right: 1.2rem; border-right: 1px solid var(--line); }
+  .ph-stats li:nth-child(even) { padding-left: 1.2rem; }
+  .ph-stat-val { display: block; font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1; color: var(--azure-deep); }
+  .ph-stat-label { display: block; margin-top: 0.55rem; font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); }
+
+  .ph-mapwrap { padding-top: clamp(1rem, 0.5rem + 1.5vw, 2rem); }
+
+  .pf-toolbar { display: flex; flex-direction: column; gap: 1.1rem; margin: 2.4rem 0 1.8rem; }
+  .pf-toolbar[hidden] { display: none; }
+  .pf-toolbar[hidden] + .pf-grid { margin-top: 2.4rem; }
+  .pf-search { position: relative; display: flex; align-items: center; max-width: 420px; }
+  .pf-search svg { position: absolute; left: 1rem; color: var(--ink-muted); pointer-events: none; }
+  .pf-search .input { padding-left: 2.7rem; background: var(--bg-elevated); }
+  .pf-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pf-chip {
+    font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase;
+    color: var(--ink-soft); background: var(--bg-elevated); white-space: nowrap;
+    border: 1px solid var(--line-strong); border-radius: 100px;
+    padding: 0.55em 1.05em;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .pf-chip:hover { border-color: var(--azure-deep); color: var(--azure-deep); }
+  .pf-chip.is-active { background: var(--noir); color: var(--ink-onDark); border-color: var(--noir); }
+  .pf-chip-n { margin-left: 0.35em; opacity: 0.6; }
+  .pf-count { font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-soft); }
+
+  .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1.25rem; }
+  .pf-empty { margin-top: 2rem; color: var(--ink-muted); }
+
+  .pq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 1rem + 4vw, 4.5rem); align-items: start; }
+  .pq-head { min-width: 0; }
+  .pq-sources { margin-top: 1.6rem; font-size: var(--fs-eyebrow); line-height: 1.7; color: var(--ink-muted); max-width: 46ch; }
+  .pq-sources a { text-decoration: underline; text-underline-offset: 2px; }
+  .pq-sources a:hover { color: var(--gold-deep); }
+
+  .pcta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .pcta h2 { margin-top: 0.5rem; max-width: 22ch; }
+  .pcta-lead { color: var(--ink-onDark-soft); margin-top: 0.8rem; max-width: 52ch; }
+  .pcta-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+
+  @media (max-width: 900px) {
+    .ph-grid, .pq { grid-template-columns: 1fr; }
+  }
+  /* Phones: one swipeable row of full-height chips instead of six wrapped rows. */
+  @media (max-width: 640px) {
+    .pf-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter, 1.25rem) * -1); padding: 0.2rem var(--gutter, 1.25rem) 0.6rem; scrollbar-width: none; }
+    .pf-chips::-webkit-scrollbar { display: none; }
+    .pf-chip { min-height: 2.75rem; flex-shrink: 0; }
+  }
+</style>

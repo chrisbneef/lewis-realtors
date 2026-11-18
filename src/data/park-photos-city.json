@@ -1,0 +1,753 @@
+{
+  "_note": "City of West Linn photographs shown on the park pages, in display order. Hand-picked from the City's own park pages (originals staged by scripts/fetch-park-photos.mjs). `from`, `alt` and `caption` are written by hand; `src`, `width` and `height` are filled in by scripts/publish-park-photos.mjs. Left out on purpose: maps and diagrams, signs that are only text, photos showing recognizable people (children especially), and photos too small to show. Optional per photo: `focus` (where to crop the large frame), `thumbAt` (where to crop the thumbnail), `ramp: true` (the photo the river access page shows on a boat ramp card).",
+  "_status": "Published 2026-11-16 on Chris's decision, credited to the City with a link to each park's City page, while he requests the City's written permission. To take a photo down: delete its entry here and run scripts/publish-park-photos.mjs, which removes the files (the build refuses to run if they are left behind). That takes it off the site; the files stay in the public repo's git history unless the history is rewritten.",
+  "credit": "City of West Linn",
+  "parks": {
+    "benski-park": [
+      {
+        "from": "picture_066.jpg",
+        "alt": "A playground with swings and climbing equipment on wood chips, beyond a shaded lawn and tall firs.",
+        "caption": "The playground at Benski Park.",
+        "src": "/assets/parks/benski-park/picture-066.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "bernert-landing-boat-ramp": [
+      {
+        "from": "bernert_gangway_1.jpg",
+        "alt": "A long floating dock with tall pilings on calm water, with a gangway and a wooded hillside behind.",
+        "caption": "The transient boat docks at Bernert Landing.",
+        "src": "/assets/parks/bernert-landing-boat-ramp/bernert-gangway-1.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "bernert_ramp_9-28-00.jpg",
+        "alt": "A paved boat ramp sloping down to the river, with a dock and a forested far bank.",
+        "caption": "The boat ramp at Bernert Landing, in a City photo from 2000.",
+        "src": "/assets/parks/bernert-landing-boat-ramp/bernert-ramp-9-28-00.webp",
+        "width": 1152,
+        "height": 872,
+        "ramp": true
+      },
+      {
+        "from": "complete_with_landscape.jpg",
+        "alt": "A stone block restroom building with a broad wooden roof, behind a bed of young shrubs.",
+        "caption": "The restroom at Bernert Landing.",
+        "src": "/assets/parks/bernert-landing-boat-ramp/complete-with-landscape.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "burnside-park": [
+      {
+        "from": "dsc_0204.jpg",
+        "alt": "A gravel path curving through dense green woods.",
+        "caption": "A trail through Burnside Park.",
+        "src": "/assets/parks/burnside-park/dsc-0204.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0199.jpg",
+        "alt": "A wooden bench on a shaded bluff, with the river showing through the trees.",
+        "caption": "A bench above the river at Burnside Park.",
+        "src": "/assets/parks/burnside-park/dsc-0199.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0195.jpg",
+        "alt": "A dirt path beside a wooden fence, marked with a brown sign reading Burnside Park Trail.",
+        "caption": "The Buck Street trailhead.",
+        "src": "/assets/parks/burnside-park/dsc-0195.webp",
+        "width": 720,
+        "height": 1080,
+        "thumbAt": "bottom"
+      },
+      {
+        "from": "dsc_0201.jpg",
+        "alt": "A sunlit gravel path running under tall, bright green trees.",
+        "caption": "A shaded stretch of trail at Burnside Park.",
+        "src": "/assets/parks/burnside-park/dsc-0201.webp",
+        "width": 720,
+        "height": 1080
+      },
+      {
+        "from": "trilliums_in_burnside.jpg",
+        "alt": "A white trillium flower and a fading pink one among broad green leaves.",
+        "caption": "Trilliums at Burnside Park.",
+        "src": "/assets/parks/burnside-park/trilliums-in-burnside.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "cedaroak-boat-ramp": [
+      {
+        "from": "img_1771.jpg",
+        "alt": "A quiet lagoon with a sandy shore and a tree-lined far bank under a clear sky.",
+        "caption": "The lagoon seen from Cedaroak Boat Ramp.",
+        "src": "/assets/parks/cedaroak-boat-ramp/img-1771.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "img_1775.jpg",
+        "alt": "A wide view of a concrete boat ramp running into the river under a bright sun, with gravel bars and trees on either side.",
+        "caption": "A panoramic view of Cedaroak Boat Ramp.",
+        "src": "/assets/parks/cedaroak-boat-ramp/img-1775.webp",
+        "width": 1440,
+        "height": 429,
+        "ramp": true
+      },
+      {
+        "from": "img_1776.jpg",
+        "alt": "A grooved concrete boat ramp leading down into the river, with a tall piling beside it.",
+        "caption": "The ramp at Cedaroak.",
+        "src": "/assets/parks/cedaroak-boat-ramp/img-1776.webp",
+        "width": 810,
+        "height": 1080
+      },
+      {
+        "from": "img_1778.jpg",
+        "alt": "A small stone block restroom building at the end of a concrete path, shaded by trees.",
+        "caption": "The restroom at Cedaroak Boat Ramp.",
+        "src": "/assets/parks/cedaroak-boat-ramp/img-1778.webp",
+        "width": 810,
+        "height": 1080
+      }
+    ],
+    "douglas-park": [
+      {
+        "from": "07-05-11_12.jpg",
+        "focus": "50% 30%",
+        "thumbAt": "top",
+        "alt": "A concrete ball court with a basketball hoop, and a playground and picnic table behind it.",
+        "caption": "The ball court at Douglas Park.",
+        "src": "/assets/parks/douglas-park/07-05-11-12.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "fields-bridge-park": [
+      {
+        "from": "dsc_0128.jpg",
+        "alt": "A wooden bench beside a paved path, facing a river lined with trees.",
+        "caption": "A bench on the trail at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0128.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0109.jpg",
+        "alt": "An open picnic shelter with a steep green roof over rows of picnic tables, on a lawn with a curving path.",
+        "caption": "A picnic shelter at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0109.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0118.jpg",
+        "alt": "A timber picnic shelter with a green metal roof over picnic tables, backed by trees.",
+        "caption": "Shelter 1 at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0118.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0123.jpg",
+        "alt": "A wooden viewing deck on posts at the edge of a green river, under thick foliage.",
+        "caption": "The dock at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0123.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0091.jpg",
+        "alt": "A carved wooden park sign and a heron sculpture in a planted bed, with sport courts behind.",
+        "caption": "The park sign at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0091.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0135.jpg",
+        "alt": "A ball field behind tall netting, with wooden bleachers and a stone pillar in front.",
+        "caption": "A ball field at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/dsc-0135.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "completed_playground_12-15-06.jpg",
+        "alt": "A large play structure with peaked roofs, slides and climbing nets on wood chips.",
+        "caption": "The playground at Fields Bridge Park, in a City photo from 2006.",
+        "src": "/assets/parks/fields-bridge-park/completed-playground-12-15-06.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "from": "barn_photo.jpg",
+        "alt": "A small red barn-style shed with white trim beside a picnic table and a large evergreen.",
+        "caption": "The community garden at Fields Bridge Park.",
+        "src": "/assets/parks/fields-bridge-park/barn-photo.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "hammerle-park": [
+      {
+        "from": "img_20200909_080000.jpg",
+        "alt": "A long timber picnic shelter with a green metal roof and picnic tables, on a lawn under tall trees.",
+        "caption": "The shelter at Hammerle Park.",
+        "src": "/assets/parks/hammerle-park/img-20200909-080000.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "hammerle_2_11-00.jpg",
+        "alt": "A green play structure with peaked roofs and a spiral slide on wood chips, among autumn trees.",
+        "caption": "The play structure at Hammerle Park, in a City photo from 2000.",
+        "src": "/assets/parks/hammerle-park/hammerle-2-11-00.webp",
+        "width": 1152,
+        "height": 872
+      },
+      {
+        "from": "242789157_4350073651696168_3893997612129300542_n.jpg",
+        "alt": "Blue and green pickleball courts with nets, shaded by tall trees.",
+        "caption": "The pickleball courts at Hammerle Park.",
+        "src": "/assets/parks/hammerle-park/242789157-4350073651696168-3893997612129300542-n.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "new_backstop.jpg",
+        "alt": "A grass ball field with a chain-link backstop and fencing.",
+        "caption": "The ball field at Hammerle Park.",
+        "src": "/assets/parks/hammerle-park/new-backstop.webp",
+        "width": 1440,
+        "height": 812
+      },
+      {
+        "from": "bbq.jpg",
+        "alt": "A metal barbecue grill on a post, set on a concrete pad.",
+        "caption": "A barbecue at Hammerle Park.",
+        "src": "/assets/parks/hammerle-park/bbq.webp",
+        "width": 810,
+        "height": 1080
+      }
+    ],
+    "maddax-woods": [
+      {
+        "from": "dsc_0207.jpg",
+        "alt": "A picnic table on a wooded bank beside calm river water, with trees on the far shore.",
+        "caption": "The riverbank at Maddax Woods.",
+        "src": "/assets/parks/maddax-woods/dsc-0207.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0209.jpg",
+        "alt": "A gravel path climbing through thick green undergrowth toward a bench.",
+        "caption": "A path through Maddax Woods.",
+        "src": "/assets/parks/maddax-woods/dsc-0209.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "viewing_platform_0.jpg",
+        "alt": "A wooden viewing platform at the water's edge, reached by a paved path across a lawn.",
+        "caption": "The overlook at Maddax Woods.",
+        "src": "/assets/parks/maddax-woods/viewing-platform-0.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "mark-lane-tot-lot": [
+      {
+        "from": "new_play_equipment_01-02-07-2.jpg",
+        "alt": "A metal swing set on wood chips inside a timber border, with trees behind.",
+        "caption": "The swings at Mark Lane Tot Lot, in a City photo from 2007.",
+        "src": "/assets/parks/mark-lane-tot-lot/new-play-equipment-01-02-07-2.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "mary-s-young-park": [
+      {
+        "from": "p4030008.jpg",
+        "alt": "A view down through bare trees to a winding path and the river beyond.",
+        "caption": "A trail view at Mary S. Young Park.",
+        "src": "/assets/parks/mary-s-young-park/p4030008.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "mary_s._young_park_shelter.1_8-31-04.jpg",
+        "alt": "A large open picnic shelter with a low metal roof, set among tall firs.",
+        "caption": "The shelter at Mary S. Young Park, in a City photo from 2004.",
+        "src": "/assets/parks/mary-s-young-park/mary-s-young-park-shelter-1-8-31-04.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "picture_014.jpg",
+        "alt": "A broad grass sports field sloping away toward a line of tall evergreens under a clear sky.",
+        "caption": "The athletic fields at Mary S. Young Park.",
+        "src": "/assets/parks/mary-s-young-park/picture-014.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "new_restroom_2_cropped.jpg",
+        "alt": "A restroom building with a green metal roof and wooden screens, beside a paved path.",
+        "caption": "The restrooms on the athletic field side of the park.",
+        "src": "/assets/parks/mary-s-young-park/new-restroom-2-cropped.webp",
+        "width": 1242,
+        "height": 793
+      },
+      {
+        "from": "p4030007.jpg",
+        "alt": "A white trillium in bloom among green leaves on the forest floor.",
+        "caption": "A trillium at Mary S. Young Park.",
+        "src": "/assets/parks/mary-s-young-park/p4030007.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "marylhurst-heights-park": [
+      {
+        "from": "copy_of_p6050009.jpg",
+        "alt": "Water jets rising from a round concrete spray pad, with young trees and play equipment behind.",
+        "caption": "The spray pad at Marylhurst Heights Park.",
+        "src": "/assets/parks/marylhurst-heights-park/copy-of-p6050009.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "039.jpg",
+        "alt": "A small picnic shelter beside a curving concrete path and a footbridge, with evergreens behind.",
+        "caption": "Shelter B at Marylhurst Heights Park.",
+        "src": "/assets/parks/marylhurst-heights-park/039.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "030.jpg",
+        "alt": "A snow-covered mountain on the horizon, seen over treetops and distant rooftops.",
+        "caption": "The view from Marylhurst Heights Park.",
+        "src": "/assets/parks/marylhurst-heights-park/030.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "copy_of_p6050015.jpg",
+        "alt": "A stone labyrinth of flat pavers and low plantings circling a boulder.",
+        "caption": "The labyrinth at Marylhurst Heights Park.",
+        "src": "/assets/parks/marylhurst-heights-park/copy-of-p6050015.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "037_0.jpg",
+        "alt": "A timber picnic shelter marked Shelter A, with picnic tables on a concrete pad.",
+        "caption": "Shelter A, the one closest to the spray pad.",
+        "src": "/assets/parks/marylhurst-heights-park/037-0.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "p6050019.jpg",
+        "alt": "A carved wooden sign reading City of West Linn, Marylhurst Heights Park, 1800 Valley View Drive, set in a planted bed.",
+        "caption": "The entrance sign at Marylhurst Heights Park.",
+        "src": "/assets/parks/marylhurst-heights-park/p6050019.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "mclean-park-and-house": [
+      {
+        "from": "dsc_0225.jpg",
+        "alt": "A white two-story house with green shutters and a columned entry, behind flowering shrubs.",
+        "caption": "McLean House.",
+        "src": "/assets/parks/mclean-park-and-house/dsc-0225.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0216.jpg",
+        "alt": "The back of a white house seen across a lawn, framed by two very large tree trunks and a garden arch.",
+        "caption": "McLean House from the grounds.",
+        "src": "/assets/parks/mclean-park-and-house/dsc-0216.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0215.jpg",
+        "alt": "A white gazebo at the edge of a sunny lawn, under leafy trees.",
+        "caption": "The gazebo at McLean Park.",
+        "src": "/assets/parks/mclean-park-and-house/dsc-0215.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0219.jpg",
+        "alt": "A gravel garden path leading to a vine-covered arch, with planters and clipped evergreens.",
+        "caption": "The gardens at McLean Park.",
+        "src": "/assets/parks/mclean-park-and-house/dsc-0219.webp",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "midhill-park": [
+      {
+        "from": "picture_067.jpg",
+        "alt": "A curving concrete path leading to a playground with a green tube slide, among bare trees.",
+        "caption": "The playground at Midhill Park.",
+        "src": "/assets/parks/midhill-park/picture-067.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "north-willamette-park": [
+      {
+        "from": "dsc_0070.jpg",
+        "alt": "A sloping green lawn bordered by shrubs, with forested hills in the distance.",
+        "caption": "The lawn at North Willamette Park.",
+        "src": "/assets/parks/north-willamette-park/dsc-0070.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0069.jpg",
+        "alt": "A basketball hoop over an asphalt court, shaded by tall evergreens.",
+        "caption": "The basketball court at North Willamette Park.",
+        "src": "/assets/parks/north-willamette-park/dsc-0069.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0068.jpg",
+        "alt": "A carved wooden sign reading City of West Linn, North Willamette Park, in tall green plantings.",
+        "caption": "The entrance sign at North Willamette Park.",
+        "src": "/assets/parks/north-willamette-park/dsc-0068.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "n_will_playground1.jpg",
+        "alt": "A playground on a terraced slope with a slide and a bench, under tall firs.",
+        "caption": "The playground at North Willamette Park.",
+        "src": "/assets/parks/north-willamette-park/n-will-playground1.webp",
+        "width": 634,
+        "height": 480
+      }
+    ],
+    "palomino-park": [
+      {
+        "from": "pxl_20210826_195408327.jpg",
+        "alt": "A play structure with green slides and a peaked green roof on wood chips, edged with boulders.",
+        "caption": "The playground at Palomino Park.",
+        "src": "/assets/parks/palomino-park/pxl-20210826-195408327.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "robinwood-park": [
+      {
+        "from": "p5100094_4.jpg",
+        "alt": "A carved sign reading City of West Linn, Robinwood Park, 3600 Fairview Way, between stone pillars and a hedge.",
+        "caption": "The entrance sign at Robinwood Park.",
+        "src": "/assets/parks/robinwood-park/p5100094-4.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "1.jpg",
+        "alt": "Water arcing between dark basalt columns on a wet concrete spray pad.",
+        "caption": "The spray pad at Robinwood Park.",
+        "src": "/assets/parks/robinwood-park/1.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "sahallie-illahee-park": [
+      {
+        "from": "12-10-20-3.jpg",
+        "alt": "A natural wood play area with log stepping stumps, a low platform and a climbing ramp on wood chips.",
+        "caption": "The play structure at Sahallie Illahee Park.",
+        "src": "/assets/parks/sahallie-illahee-park/12-10-20-3.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "from": "12-10-20-13.jpg",
+        "alt": "A round basket swing hanging from a red beam between two timber posts, on a foggy day.",
+        "caption": "The swing at Sahallie Illahee Park.",
+        "src": "/assets/parks/sahallie-illahee-park/12-10-20-13.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "from": "12-10-20-9.jpg",
+        "alt": "A basketball hoop beside a concrete court, with the play area and tall firs behind in fog.",
+        "caption": "The basketball court at Sahallie Illahee Park.",
+        "src": "/assets/parks/sahallie-illahee-park/12-10-20-9.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "from": "12-10-20-11.jpg",
+        "alt": "A wooden climbing frame strung with rope netting, seen from one end.",
+        "caption": "A climbing frame at Sahallie Illahee Park.",
+        "src": "/assets/parks/sahallie-illahee-park/12-10-20-11.webp",
+        "width": 480,
+        "height": 640
+      }
+    ],
+    "sunburst-park": [
+      {
+        "from": "img_new_playground_2003.jpg",
+        "alt": "A swing set and play structure on wood chips in a curved border, on a lawn with houses beyond.",
+        "caption": "The playground at Sunburst Park, in a City photo from 2003.",
+        "src": "/assets/parks/sunburst-park/img-new-playground-2003.webp",
+        "width": 640,
+        "height": 480
+      }
+    ],
+    "sunset-park": [
+      {
+        "from": "dsc_0064.jpg",
+        "alt": "An open timber picnic shelter with a metal roof on a concrete pad, among tall firs.",
+        "caption": "Shelter A at Sunset Park.",
+        "src": "/assets/parks/sunset-park/dsc-0064.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0053.jpg",
+        "alt": "A timber picnic shelter with a wide angled roof on a grassy rise under tall firs.",
+        "caption": "Shelter B at Sunset Park.",
+        "src": "/assets/parks/sunset-park/dsc-0053.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "10-11-05-2.jpg",
+        "alt": "A green sport court with basketball hoops and a tennis net, beside a grassy slope.",
+        "caption": "The basketball and tennis court at Sunset Park, in a City photo from 2005.",
+        "src": "/assets/parks/sunset-park/10-11-05-2.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "9_30_20_water_feature.jpg",
+        "alt": "Hollowed log troughs on timber legs, set on a concrete pad under tall firs.",
+        "caption": "The water trough feature at Sunset Park.",
+        "src": "/assets/parks/sunset-park/9-30-20-water-feature.webp",
+        "width": 800,
+        "height": 600
+      }
+    ],
+    "swiftshore-open-space": [
+      {
+        "from": "dsc_0141.jpg",
+        "alt": "A river running over rocks between thickly wooded banks.",
+        "caption": "The river at Swiftshore Open Space.",
+        "src": "/assets/parks/swiftshore-open-space/dsc-0141.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0137.jpg",
+        "alt": "A calm stretch of river seen from a sandy bank, framed by mossy trees.",
+        "caption": "The riverbank at Swiftshore Open Space.",
+        "src": "/assets/parks/swiftshore-open-space/dsc-0137.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0138.jpg",
+        "alt": "A sandy beach at the edge of a river, with a wooded bluff on the far side.",
+        "caption": "The riverbank at Swiftshore Open Space.",
+        "src": "/assets/parks/swiftshore-open-space/dsc-0138.webp",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "tanner-creek-park": [
+      {
+        "from": "2012-04-23_view_from_above_lax_cropped.jpg",
+        "alt": "A wide mown grass field seen from a rise, with sport courts and houses beyond.",
+        "caption": "The field at Tanner Creek Park, in a City photo from 2012.",
+        "src": "/assets/parks/tanner-creek-park/2012-04-23-view-from-above-lax-cropped.webp",
+        "width": 1440,
+        "height": 813
+      },
+      {
+        "from": "img_0008.jpg",
+        "alt": "Red and green tennis courts inside a black fence, with landscaping in front and houses behind.",
+        "caption": "The tennis courts at Tanner Creek Park.",
+        "src": "/assets/parks/tanner-creek-park/img-0008.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "img_0011.jpg",
+        "alt": "A wet concrete spray pad set with boulders, seen across young evergreens and landscaping.",
+        "caption": "The spray pad and landscaping at Tanner Creek Park.",
+        "src": "/assets/parks/tanner-creek-park/img-0011.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "dsc_1070.jpg",
+        "alt": "A rainbow over a distant crowd, tents and parked cars gathered on a park field.",
+        "caption": "Tanner Creek Park hosting Music in the Park.",
+        "src": "/assets/parks/tanner-creek-park/dsc-1070.webp",
+        "width": 1440,
+        "height": 964
+      },
+      {
+        "from": "tanner_crk_sign.jpg",
+        "alt": "A green and white sign reading City of West Linn, Tanner Creek Park, 3456 Parker Road, in a flower bed.",
+        "caption": "The entrance sign at Tanner Creek Park.",
+        "src": "/assets/parks/tanner-creek-park/tanner-crk-sign.webp",
+        "width": 1440,
+        "height": 1080
+      }
+    ],
+    "tualatin-river-open-space": [
+      {
+        "from": "dsc_0078.jpg",
+        "alt": "A bench on a wooden deck with a railing, looking out over a calm river through green trees.",
+        "caption": "The bench at Tualatin River Open Space.",
+        "src": "/assets/parks/tualatin-river-open-space/dsc-0078.webp",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "west-bridge-park": [
+      {
+        "from": "dsc_0230.jpg",
+        "alt": "A dirt path through green woods, passing under a tall concrete bridge pier.",
+        "caption": "A path at West Bridge Park.",
+        "src": "/assets/parks/west-bridge-park/dsc-0230.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0234.jpg",
+        "alt": "A shaded dirt path running between grass and leafy trees.",
+        "caption": "A path at West Bridge Park.",
+        "src": "/assets/parks/west-bridge-park/dsc-0234.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0228.jpg",
+        "alt": "A wide gravel path with a wooden post at its center, leading toward a sunny lawn.",
+        "caption": "A path at West Bridge Park.",
+        "src": "/assets/parks/west-bridge-park/dsc-0228.webp",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "white-oak-savanna": [
+      {
+        "from": "dsc_0151.jpg",
+        "alt": "A narrow footpath crossing a grassy slope between scattered oak trees.",
+        "caption": "A path through the White Oak Savanna.",
+        "src": "/assets/parks/white-oak-savanna/dsc-0151.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0209.jpg",
+        "alt": "Oak trees with twisting limbs standing on a grassy hillside under a bright sky.",
+        "caption": "The White Oak Savanna.",
+        "src": "/assets/parks/white-oak-savanna/dsc-0209.webp",
+        "width": 1024,
+        "height": 680
+      },
+      {
+        "from": "dsc_0146.jpg",
+        "alt": "A weathered wooden bench set in long grass on a hillside.",
+        "caption": "A bench at the White Oak Savanna.",
+        "src": "/assets/parks/white-oak-savanna/dsc-0146.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0144.jpg",
+        "alt": "A wooden park sign and a notice kiosk at the edge of the woods beside a road.",
+        "caption": "The sign and kiosk at the White Oak Savanna.",
+        "src": "/assets/parks/white-oak-savanna/dsc-0144.webp",
+        "width": 1440,
+        "height": 960
+      }
+    ],
+    "wilderness-park": [
+      {
+        "from": "dsc_0039.jpg",
+        "alt": "A wide dirt trail climbing through tall firs and ferns, with two mossy boulders in front.",
+        "caption": "A trail at Wilderness Park.",
+        "src": "/assets/parks/wilderness-park/dsc-0039.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0050.jpg",
+        "alt": "A carved wooden sign reading City of West Linn, Wilderness Park, standing in forest undergrowth.",
+        "caption": "The entrance sign at Wilderness Park.",
+        "src": "/assets/parks/wilderness-park/dsc-0050.webp",
+        "width": 1440,
+        "height": 960
+      },
+      {
+        "from": "dsc_0048.jpg",
+        "alt": "A narrow dirt footpath winding through ferns beneath tall trees.",
+        "caption": "A trail at Wilderness Park.",
+        "src": "/assets/parks/wilderness-park/dsc-0048.webp",
+        "width": 720,
+        "height": 1080
+      }
+    ],
+    "willamette-park": [
+      {
+        "from": "stage_1.jpg",
+        "alt": "An open stage with a flat timber roof on a lawn, with a paved apron in front and the river behind.",
+        "caption": "The main stage at Willamette Park.",
+        "src": "/assets/parks/willamette-park/stage-1.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "willamette_park_wetland_shelter.2_8-31-04.jpg",
+        "alt": "A square picnic shelter with a hipped roof and picnic tables, beside a lawn and shrubs.",
+        "caption": "The wetland shelter at Willamette Park, in a City photo from 2004.",
+        "src": "/assets/parks/willamette-park/willamette-park-wetland-shelter-2-8-31-04.webp",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "from": "20220526_144233.jpg",
+        "alt": "A gazebo with a green metal roof over picnic tables, between tall fir trunks.",
+        "caption": "The gazebo at Willamette Park.",
+        "src": "/assets/parks/willamette-park/20220526-144233.webp",
+        "width": 810,
+        "height": 1080,
+        "thumbAt": "bottom"
+      },
+      {
+        "from": "will_shelter_pond_9-28-00_0.jpg",
+        "alt": "A long picnic shelter with rows of picnic tables beside a curving path, under tall firs.",
+        "caption": "The main shelter at Willamette Park, in a City photo from 2000.",
+        "src": "/assets/parks/willamette-park/will-shelter-pond-9-28-00-0.webp",
+        "width": 634,
+        "height": 480
+      }
+    ]
+  }
+}

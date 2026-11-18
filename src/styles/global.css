@@ -115,8 +115,12 @@ h4 { font-size: var(--fs-h4); }
   background-clip: text;
   color: transparent;
   line-height: 0.9;
-  /* give the calligraphic ascenders/descenders room so swashes never clip */
-  padding-inline: 0.06em;
+  /* The gold is a background clipped to the letters, so any stroke that swings
+     outside the box is simply not painted (the entry stroke of a "p" reaches
+     well to the left). Wide padding gives the swashes room; the negative
+     margin takes the space back so word spacing does not change. */
+  padding-inline: 0.36em;
+  margin-inline: -0.3em;
   padding-bottom: 0.08em;
 }
 

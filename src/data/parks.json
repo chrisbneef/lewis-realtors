@@ -1,0 +1,363 @@
+{
+  "_note": "Hand-written layer for the Community Hub parks pages. Every fact here comes from the City of West Linn pages listed in `sources` (or the park's own City page, linked from parks-city.json). Do not add a number, a rule, or a feature the City does not publish. scripts/fetch-parks.mjs never touches this file.",
+  "_photoNote": "A `photo` goes on a park only when its license lets us publish it: record the photographer, the license and the source page, and keep the credit visible on the page. The City's own photos are a separate list, src/data/park-photos-city.json; read its notes before changing it.",
+  "checked": "2026-11-16",
+  "citywide": {
+    "acres": "more than 600",
+    "hours": "City parks are open from one hour before sunrise to one hour after sunset unless a sign says otherwise.",
+    "courts": "Tennis, pickleball and basketball courts are open from 8 am to dusk.",
+    "dogs": "Dogs are welcome on a leash. The only off-leash areas are the designated ones in Mary S. Young Park, and dogs are not allowed at the White Oak Savanna.",
+    "sprayPads": "In summer 2026 the spray pads ran daily from 10 am to 8 pm, May 23 through September 7, weather permitting. The City posts each year's dates.",
+    "shelters": "Shelters at Hammerle, Mary S. Young, Marylhurst Heights, Sunset, Tanner Creek and Willamette parks can be reserved through the City for dates between April 1 and September 30. Outside those dates, and at every other shelter, it is first come, first served.",
+    "trails": "Trails on City park land are for walking and bicycling. Bicyclists yield to people on foot."
+  },
+  "sources": [
+    { "label": "City of West Linn, park sites list", "url": "https://westlinnoregon.gov/parksites" },
+    { "label": "City of West Linn, About West Linn Parks", "url": "https://westlinnoregon.gov/parksrec/about-west-linn-parks" },
+    { "label": "City of West Linn, Park Rules", "url": "https://westlinnoregon.gov/parksrec/park-rules" },
+    { "label": "City of West Linn, Pickleball", "url": "https://westlinnoregon.gov/parksrec/pickleball" },
+    { "label": "City of West Linn, Spray Pads", "url": "https://westlinnoregon.gov/parksrec/spray-pads" },
+    { "label": "City of West Linn, Park Shelter Reservations", "url": "https://westlinnoregon.gov/parksrec/park-shelter-reservations" },
+    { "label": "City of West Linn, Willamette River Water Trail", "url": "https://westlinnoregon.gov/parksrec/willamette-river-water-trail" }
+  ],
+  "parks": {
+    "benski-park": {
+      "kicker": "Play equipment and lawn",
+      "acres": 1.68,
+      "summary": "Benski Park is a 1.68-acre park on Carriage Way with play equipment, a basketball pad, and lawn for picnics and games."
+    },
+    "bernert-landing-boat-ramp": {
+      "name": "Bernert Landing Boat Ramp",
+      "kicker": "Boat ramp where two rivers meet",
+      "acres": 2,
+      "river": "Willamette and Tualatin",
+      "featured": true,
+      "summary": "Bernert Landing is a 2-acre boat ramp and dock at 1905 Volpp Street, where the Tualatin River meets the Willamette. It sits next to Willamette Park.",
+      "details": [
+        { "label": "On the water", "text": "A boat ramp and a dock system, with river access and wildlife viewing." },
+        { "label": "Closures", "text": "In 2026 the City closed the ramp from July 9 to 12 for the West Linn Old Time Fair." }
+      ]
+    },
+    "burnside-park": {
+      "kicker": "Riverside natural area",
+      "acres": 10,
+      "river": "Willamette",
+      "featured": true,
+      "summary": "Burnside Park is a 10-acre natural area on the Willamette River with hiking trails, river access and wildlife viewing.",
+      "details": [
+        { "label": "Getting in", "text": "Access is from the end of Holmes Street and from Edgewater Court." }
+      ]
+    },
+    "camassia-nature-preserve": {
+      "kicker": "Nature Conservancy preserve",
+      "acres": 22.5,
+      "dogs": "discouraged",
+      "featured": true,
+      "managedBy": "The Nature Conservancy",
+      "summary": "Camassia Nature Preserve, also called the Camassia Natural Area, is a 22.5-acre preserve owned and maintained by The Nature Conservancy. It offers rare plant species, wildlife viewing and hiking trails.",
+      "details": [
+        { "label": "On the trail", "text": "Trails are narrow. The City's page says the main Loop Trail is one way, walked counterclockwise: keep right at the main entrance sign on Walnut Street." },
+        { "label": "Preserve rules", "text": "This is privately owned land managed to protect sensitive species. The Nature Conservancy asks visitors to stay on marked trails and to leave dogs at home." }
+      ]
+    },
+    "cedar-island": {
+      "kicker": "Island in the Willamette",
+      "acres": 14,
+      "river": "Willamette",
+      "summary": "Cedar Island is a 14-acre island park in the Willamette River with hiking trails, wildlife viewing and platforms for fishing.",
+      "details": [
+        { "label": "Getting there", "text": "On foot, a floating bridge from Mary S. Young Park is in place during spring, summer and fall. By boat, reach it from the river or from the Cedaroak Boat Ramp." }
+      ],
+      "noDirections": true
+    },
+    "cedaroak-boat-ramp": {
+      "kicker": "Boat ramp on the Willamette",
+      "acres": 16.5,
+      "river": "Willamette",
+      "featured": true,
+      "summary": "Cedaroak Boat Ramp is a 16.5-acre river site at the end of Elmran Drive with a boat ramp, river access, hiking trails, a restroom, fishing and wildlife viewing.",
+      "details": [
+        { "label": "On the water", "text": "The City names this ramp as one way to reach Cedar Island by boat." }
+      ]
+    },
+    "douglas-park": {
+      "kicker": "Playground and basketball",
+      "summary": "Douglas Park is a park at 2280 Rogue Way with a play structure, a basketball court, paths, picnic tables and open lawn."
+    },
+    "fields-bridge-park": {
+      "kicker": "Ball fields on the Tualatin",
+      "acres": 19,
+      "river": "Tualatin",
+      "featured": true,
+      "summary": "Fields Bridge Park is 19 acres on the Tualatin River, built in 2006, with ball fields, basketball courts, walking paths, a playground, WiFi and the West Linn Community Garden.",
+      "details": [
+        { "label": "Community garden", "text": "The West Linn Community Garden near Fields Bridge rents small organic plots to residents by the year. The City's park page has the waiting list contact." },
+        { "label": "Still to come", "text": "The City's park page says the approved master plan includes a small picnic shelter, a canoe and kayak launch, and connected pathways." }
+      ]
+    },
+    "hammerle-park": {
+      "kicker": "Spray pad and pickleball",
+      "acres": 5.81,
+      "featured": true,
+      "pickleball": "4 dedicated pickleball courts",
+      "summary": "Hammerle Park is 5.81 acres at Highway 43 (Willamette Drive) and Lewis Street with a spray pad, a playground, a reservable picnic shelter, athletic fields, four dedicated pickleball courts and WiFi.",
+      "details": [
+        { "label": "Pickleball", "text": "Four dedicated courts, open 8 am to dusk. The Willamette River Pickleball Club has set hours here on most days, so check the City's pickleball page before you go." }
+      ],
+      "hide": ["Tennis Court"]
+    },
+    "ibach-nature-park": {
+      "kicker": "Small natural area",
+      "acres": 1.2,
+      "summary": "Ibach Nature Park is a 1.2-acre natural area with hiking trails and wildlife viewing.",
+      "details": [
+        { "label": "Getting in", "text": "Enter from the western edge of Sahallie Illahee Park or from Rosepark Drive." }
+      ]
+    },
+    "maddax-woods": {
+      "kicker": "Peaceful woods with river access",
+      "acres": 7,
+      "river": "Willamette",
+      "featured": true,
+      "summary": "Maddax Woods is 7 acres of woods on River Street with pathways and trails, picnic tables and river access.",
+      "details": [
+        { "label": "Wildlife", "text": "The City's Maddax Woods page links to an OPB story on the heron colony that nests on Goat Island." }
+      ]
+    },
+    "mark-lane-tot-lot": {
+      "kicker": "Tot lot",
+      "acres": 0.1,
+      "summary": "Mark Lane Tot Lot is a 0.1-acre play spot on Mark Lane with a swing set and lawn. It also gives access to Mary S. Young Park."
+    },
+    "mary-s-young-park": {
+      "kicker": "Forest park on the Willamette",
+      "photo": {
+        "src": "/assets/parks/mary-s-young-park.jpg",
+        "width": 1600,
+        "height": 1064,
+        "focus": "50% 55%",
+        "alt": "A shallow side channel winding across a sandy river flat, with the Willamette River and a forested bank beyond.",
+        "caption": "Mary S. Young Park along the Willamette River, October 2006.",
+        "credit": "Gary Halvorson, Oregon State Archives",
+        "creator": "Gary Halvorson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_S._Young_State_Park,_West_Linn,_Willamette_River_-_DPLA_-_9862117c71adfa72cf41bcd032c3e64d.jpg",
+        "changes": "Resized and cropped"
+      },
+      "acres": 128,
+      "acresApprox": true,
+      "river": "Willamette",
+      "dogs": "off-leash-area",
+      "featured": true,
+      "summary": "Mary S. Young Park is about 128 acres of forest along the Willamette River, with 5 to 8 miles of trails, sports fields, a reservable shelter, a restroom and a designated off-leash area for dogs.",
+      "details": [
+        { "label": "On the trail", "text": "The City counts 5 to 8 miles of trails. Trail maps are posted on kiosks in the park, and wayfinding markers show where you are. The City asks visitors to stay on the trails." },
+        { "label": "Dogs", "text": "This is the only City park with designated off-leash areas. Dogs are on leash everywhere else in the park." },
+        { "label": "Cedar Island", "text": "A floating bridge to Cedar Island is in place during spring, summer and fall." },
+        { "label": "Birding", "text": "The City calls the park a favorite for urban birders." }
+      ],
+      "links": [
+        { "label": "City trail maps for Mary S. Young Park", "url": "https://westlinnoregon.gov/maps/mary-s-young-park" }
+      ]
+    },
+    "marylhurst-heights-park": {
+      "kicker": "Spray pad and picnic shelters",
+      "summary": "Marylhurst Heights Park has a spray pad, two reservable picnic shelters, a playground, WiFi, trails and wildlife viewing.",
+      "details": [
+        { "label": "Parking", "text": "The City says parking is off Kapteyns Street on Michelin Street." },
+        { "label": "Shelters", "text": "Shelter A is closest to the spray pad and playground. Shelter B is closest to the field." }
+      ]
+    },
+    "mclean-park-and-house": {
+      "kicker": "House and grounds on River Street",
+      "photo": {
+        "src": "/assets/parks/mclean-park-and-house.jpg",
+        "width": 1600,
+        "height": 1200,
+        "focus": "50% 58%",
+        "alt": "A white two-story house with green shutters and a broad shingled roof, framed by tall evergreens.",
+        "caption": "McLean House, January 2025.",
+        "credit": "Jon Roanhaus",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:McLean_House_NRHP_100011430_Clackamas_County,_OR.jpg",
+        "changes": "Resized and cropped"
+      },
+      "summary": "McLean Park and House is a City-owned house and grounds at 5350 River Street, with paths, trails, picnic tables and lawn.",
+      "details": [
+        { "label": "Events on hold", "text": "As of November 2026, the City says the house and grounds are not being used for non-City meetings or events because of ODOT's construction on the Abernethy Bridge. The City continues to preserve and maintain the property." }
+      ],
+      "hide": ["Reservable Area"]
+    },
+    "midhill-park": {
+      "kicker": "Nature-oriented park",
+      "acres": 7,
+      "also": ["restroom"],
+      "restrooms": "Closed in winter",
+      "summary": "Midhill Park is a 7-acre, nature-oriented park with picnic tables, a play structure, a basketball court, natural paths and trails, and an open lawn.",
+      "details": [
+        { "label": "Restrooms", "text": "The City notes that the restrooms here close for the winter season." }
+      ]
+    },
+    "north-willamette-park": {
+      "kicker": "Neighborhood park with courts",
+      "acres": 7,
+      "pickleball": "Pickleball lines painted on the tennis court",
+      "also": ["restroom", "trails"],
+      "summary": "North Willamette Park is 7 acres at the end of Rosemarie Drive and Matheny Drive with two play areas, a full basketball court with adjustable hoops, a tennis court lined for pickleball, open space, trails and a permanent restroom.",
+      "details": [
+        { "label": "Pickleball", "text": "Pickleball lines are painted on the tennis court. Use the tennis net or bring your own." }
+      ]
+    },
+    "palomino-park": {
+      "kicker": "Small park",
+      "acres": 0.5,
+      "summary": "Palomino Park is a half-acre park on Palomino Way with play equipment, a basketball pad, and lawn for picnics and games."
+    },
+    "robinwood-park": {
+      "kicker": "Spray pad and skate area",
+      "acres": 15,
+      "featured": true,
+      "summary": "Robinwood Park is 15 acres at the end of Fairview Way, 7 of them developed, with a playground, a basketball court, restrooms, a spray pad, a small skate area, open lawn and walking trails.",
+      "details": [
+        { "label": "Skate area", "text": "A small skate spot with a rail, a grind box, a quarter pipe and a bank." }
+      ]
+    },
+    "sahallie-illahee-park": {
+      "kicker": "Play structures and trails",
+      "acres": 4.26,
+      "summary": "Sahallie Illahee Park is 4.26 acres with two play structures, two basketball pads, lawn for picnics and games, and hiking trails.",
+      "details": [
+        { "label": "Getting in", "text": "Access is from Horton Road and from the end of Nelco Circle. Ibach Nature Park connects at the park's western edge." }
+      ]
+    },
+    "skyline-ridge-park": {
+      "kicker": "Tennis courts and play equipment",
+      "acres": 2.5,
+      "summary": "Skyline Ridge Park is 2.5 acres at Troon Drive and Stonehaven Drive with tennis courts, a basketball pad, play equipment and lawn.",
+      "details": [
+        { "label": "Courts", "text": "Courts are open 8 am to dusk. The City does not allow pickleball at this park." }
+      ]
+    },
+    "sunburst-park": {
+      "kicker": "Play equipment and lawn",
+      "acres": 6.5,
+      "summary": "Sunburst Park is a 6.5-acre park with play equipment, a basketball pad, and lawn for picnics and games.",
+      "details": [
+        { "label": "Getting in", "text": "You can walk in from Derby Street, Suncrest Drive, Bellevue Terrace or Sunray Terrace." }
+      ]
+    },
+    "sunset-park": {
+      "kicker": "Renovated in 2020",
+      "acres": 5.1,
+      "also": ["playground"],
+      "reservable": true,
+      "summary": "Sunset Park is 5.1 acres at Long Street and Bittner Street, renovated in 2020, with basketball and tennis courts, a playground, two reservable picnic shelters and WiFi.",
+      "details": [
+        { "label": "Shelters", "text": "Shelter A is closest to the playground. Shelter B is closest to the fire hall." }
+      ]
+    },
+    "swiftshore-open-space": {
+      "kicker": "Riverfront open space",
+      "acres": 4,
+      "river": "Tualatin",
+      "summary": "Swiftshore Open Space is 4 acres of riverfront on the Tualatin River at the end of Swiftshore Drive, with river access, fishing, wildlife viewing and a small lawn.",
+      "details": [
+        { "label": "Parking", "text": "Access is from Swiftshore Drive, where the City says street parking is available." }
+      ]
+    },
+    "tanner-creek-park": {
+      "kicker": "Skate park, courts and water play",
+      "acres": 10,
+      "featured": true,
+      "pickleball": "2 dedicated pickleball courts",
+      "summary": "Tanner Creek Park is a 10-acre park on Parker Road, finished in 2003, with play structures, a water play area, a reservable shelter, basketball and tennis courts, two dedicated pickleball courts, the West Linn Skate Park, two restrooms and WiFi.",
+      "details": [
+        { "label": "Pickleball", "text": "Two dedicated courts, open 8 am to dusk. The City does not allow portable nets here." },
+        { "label": "Skate park", "text": "The West Linn Skate Park is part of this park. It is open from 9 am to 8 pm or dusk, whichever comes first." },
+        { "label": "Restrooms", "text": "The City notes that the restrooms by the playground close for the season." },
+        { "label": "Recognition", "text": "The park received a 2006 Design Award from the Oregon Recreation and Park Association." }
+      ]
+    },
+    "tualatin-river-open-space": {
+      "name": "Tualatin River Open Space",
+      "kicker": "Riverbank natural area",
+      "acres": 7,
+      "river": "Tualatin",
+      "summary": "Tualatin River Open Space is 7 acres on the banks of the Tualatin River, reached from Michael Court, with paths, river access and a fishing platform.",
+      "details": [
+        { "label": "Restoration", "text": "A Metro grant project here planted native species, built the fishing platform, improved the paths and added interpretive signs." }
+      ]
+    },
+    "west-bridge-park": {
+      "kicker": "Riverside paths",
+      "acres": 4.1,
+      "river": "Willamette",
+      "summary": "West Bridge Park is 4.1 acres of paths and trails on River Street that lead down to easy river access, beside McLean Park and House.",
+      "details": [
+        { "label": "Getting there", "text": "From Highway 43, take Holly Street east to River Street and turn south." }
+      ]
+    },
+    "west-linn-skate-park": {
+      "kicker": "Skate park at Tanner Creek",
+      "summary": "The West Linn Skate Park, inside Tanner Creek Park, is known for large, fast bowls and an oververt section, with a shallow area, a pyramid and street features including a four stair, ledges and a rail.",
+      "details": [
+        { "label": "Hours", "text": "Open from 9 am to 8 pm or dusk, whichever comes first." },
+        { "label": "Skate park rules", "text": "No glass containers, alcohol or amplified music." }
+      ]
+    },
+    "white-oak-savanna": {
+      "name": "White Oak Savanna",
+      "kicker": "Oak savanna with viewpoints",
+      "acres": 20,
+      "acresApprox": true,
+      "dogs": "none",
+      "address": "2425 Tannler Drive",
+      "summary": "The White Oak Savanna is about 20 acres of park land on Tannler Drive, its upper portion covered in white oaks, with an information kiosk, pathways and trails, a picnic table, and benches at the viewpoints.",
+      "details": [
+        { "label": "Dogs", "text": "The City does not allow dogs at the White Oak Savanna." }
+      ]
+    },
+    "wilderness-park": {
+      "kicker": "Natural park with hiking trails",
+      "acres": 51.4,
+      "featured": true,
+      "summary": "Wilderness Park is a 51.4-acre natural park of hiking trails and pathways, with a restroom and four ways in.",
+      "details": [
+        { "label": "Getting in", "text": "There are access points on Clark Street, Oregon City Boulevard, Prospect Street and Windsor Terrace." }
+      ]
+    },
+    "willamette-park": {
+      "kicker": "Where the Tualatin meets the Willamette",
+      "photo": {
+        "src": "/assets/parks/willamette-park.jpg",
+        "width": 1600,
+        "height": 1143,
+        "focus": "50% 62%",
+        "alt": "A white gangway leading down to a boat dock on the river, beside a mown lawn with a picnic table.",
+        "caption": "The boat dock at Willamette Park, June 2009.",
+        "title": "Willamette Park West Linn 01",
+        "credit": "Rick Swart, Oregon Department of Fish and Wildlife",
+        "creator": "Rick Swart",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Willamette_Park_West_Linn_01_Swart_ODFW_(17082118275).jpg",
+        "changes": "Resized and cropped"
+      },
+      "acres": 15,
+      "river": "Willamette and Tualatin",
+      "featured": true,
+      "summary": "Willamette Park is a 15-acre river park at 12th Street and Volpp Street, where the Tualatin River meets the Willamette, with two large picnic shelters and a gazebo, a stage, ball fields, volleyball courts, a playground, a spray pad and river access.",
+      "details": [
+        { "label": "Fields and courts", "text": "One baseball field, two softball fields, one grass and one sand volleyball court, and five horseshoe pits." },
+        { "label": "Shelters", "text": "Two large picnic shelters and a smaller gazebo, all with water and power. The main shelter and the gazebo can be reserved." },
+        { "label": "On the water", "text": "The boat ramp and dock are next door at Bernert Landing." },
+        { "label": "Old Time Fair", "text": "The 2026 West Linn Old Time Fair was held here from July 10 to 12. The City closed the spray pad and the Bernert Landing ramp for it." }
+      ],
+      "links": [
+        { "label": "City of West Linn, Old Time Fair", "url": "https://westlinnoregon.gov/oldtimefair" }
+      ]
+    }
+  }
+}

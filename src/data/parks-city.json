@@ -1,0 +1,650 @@
+{
+  "fetchedAt": "2026-11-16T17:53:13.554Z",
+  "source": "City of West Linn Parks and Recreation",
+  "sourceUrl": "https://westlinnoregon.gov/parksites",
+  "coordinateOrder": "[lng, lat] (GeoJSON)",
+  "count": 31,
+  "parks": [
+    {
+      "slug": "benski-park",
+      "name": "Benski Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/benski-park",
+      "address": "2925 Carriage Way",
+      "coord": [
+        -122.647167,
+        45.380532
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Picnic Tables",
+        "Play Structure"
+      ]
+    },
+    {
+      "slug": "bernert-landing-boat-ramp",
+      "name": "Bernert Landing (Boat Ramp)",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/bernert-landing-boat-ramp",
+      "address": "1905 Volpp Street",
+      "coord": [
+        -122.649634,
+        45.338693
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Boat Ramp",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Picnic Tables",
+        "Restroom",
+        "River Access",
+        "Trails",
+        "Water Area",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "burnside-park",
+      "name": "Burnside Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/burnside-park",
+      "address": "1375 Buck Street",
+      "coord": [
+        -122.616933,
+        45.372114
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "camassia-nature-preserve",
+      "name": "Camassia Nature Preserve",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/camassia-nature-preserve",
+      "address": "5000 Walnut Street",
+      "coord": [
+        -122.618091,
+        45.359684
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "cedar-island",
+      "name": "Cedar Island",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/cedar-island",
+      "address": null,
+      "coord": [
+        -122.625215,
+        45.386003
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "cedaroak-boat-ramp",
+      "name": "Cedaroak Boat Ramp",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/cedaroak-boat-ramp",
+      "address": "4600 Elmran Drive",
+      "coord": [
+        -122.633202,
+        45.389817
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Boat Ramp",
+        "Natural Area",
+        "Paths",
+        "Picnic Tables",
+        "Restroom",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "douglas-park",
+      "name": "Douglas Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/douglas-park-0",
+      "address": "2280 Rogue Way",
+      "coord": [
+        -122.64663,
+        45.353033
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure"
+      ]
+    },
+    {
+      "slug": "fields-bridge-park",
+      "name": "Fields Bridge Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/fields-bridge-park",
+      "address": "821 Willamette Falls Drive",
+      "coord": [
+        -122.676628,
+        45.349506
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Athletic Fields",
+        "Basketball Court",
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Restroom",
+        "River Access",
+        "Trails",
+        "WiFi",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "hammerle-park",
+      "name": "Hammerle Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/hammerle-park",
+      "address": "1505 Lewis Street",
+      "coord": [
+        -122.616423,
+        45.369126
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Athletic Fields",
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Picnic Tables",
+        "Play Structure",
+        "Reservable Area",
+        "Restroom",
+        "Spray Park",
+        "Tennis Court",
+        "WiFi"
+      ]
+    },
+    {
+      "slug": "ibach-nature-park",
+      "name": "Ibach Nature Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/ibach-nature-park",
+      "address": null,
+      "coord": [
+        -122.634635,
+        45.369438
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "maddax-woods",
+      "name": "Maddax Woods",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/maddax-woods",
+      "address": "5770 River St",
+      "coord": [
+        -122.613478,
+        45.369966
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "mark-lane-tot-lot",
+      "name": "Mark Lane Tot Lot",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/mark-lane-tot-lot",
+      "address": "2855 Mark Lane",
+      "coord": [
+        -122.63327,
+        45.379298
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Open Turf Area",
+        "Play Structure"
+      ]
+    },
+    {
+      "slug": "mary-s-young-park",
+      "name": "Mary S. Young Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/mary-s-young-park-0",
+      "address": "19900 Willamette Drive",
+      "coord": [
+        -122.635601,
+        45.381934
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Athletic Fields",
+        "Barbeque",
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Natural Area",
+        "Off-Leash Dog Park",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Reservable Area",
+        "Restroom",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "marylhurst-heights-park",
+      "name": "Marylhurst Heights Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/marylhurst-heights-park",
+      "address": "1800 Valley View Drive",
+      "coord": [
+        -122.658566,
+        45.38676
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Reservable Area",
+        "Restroom",
+        "Spray Park",
+        "Trails",
+        "WiFi",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "mclean-park-and-house",
+      "name": "McLean Park and House",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/mclean-house-and-park",
+      "address": "5350 River Street",
+      "coord": [
+        -122.606976,
+        45.364471
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Reservable Area",
+        "Restroom",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "midhill-park",
+      "name": "Midhill Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/midhill-park",
+      "address": "18505 Upper Midhill Drive",
+      "coord": [
+        -122.651512,
+        45.393214
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "north-willamette-park",
+      "name": "North Willamette Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/north-willamette-park",
+      "address": "1500 Rosemarie Drive",
+      "coord": [
+        -122.658582,
+        45.355606
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "palomino-park",
+      "name": "Palomino Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/palomino-park",
+      "address": "6405 Palomino Way",
+      "coord": [
+        -122.644377,
+        45.376809
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Open Turf Area",
+        "Play Structure"
+      ]
+    },
+    {
+      "slug": "robinwood-park",
+      "name": "Robinwood Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/robinwood-park",
+      "address": "3600 Fairview Way",
+      "coord": [
+        -122.641989,
+        45.392432
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Restroom",
+        "Skate Area",
+        "Spray Park",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "sahallie-illahee-park",
+      "name": "Sahallie Illahee Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/sahallie-illahee-park",
+      "address": "4300 Horton Road",
+      "coord": [
+        -122.63323,
+        45.370019
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Trails"
+      ]
+    },
+    {
+      "slug": "skyline-ridge-park",
+      "name": "Skyline Ridge Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/skyline-ridge-park",
+      "address": "1300 Stonehaven Drive",
+      "coord": [
+        -122.663196,
+        45.390524
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Picnic Tables",
+        "Play Structure",
+        "Tennis Court"
+      ]
+    },
+    {
+      "slug": "sunburst-park",
+      "name": "Sunburst Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/sunburst-park",
+      "address": "19900 Derby Street",
+      "coord": [
+        -122.651683,
+        45.379711
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Basketball Court",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Trails"
+      ]
+    },
+    {
+      "slug": "sunset-park",
+      "name": "Sunset Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/sunset-park",
+      "address": "4665 Bittner Street",
+      "coord": [
+        -122.626068,
+        45.359763
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Basketball Court",
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Picnic Tables",
+        "Tennis Court",
+        "WiFi"
+      ]
+    },
+    {
+      "slug": "swiftshore-open-space",
+      "name": "Swiftshore Open Space",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/swiftshore-park",
+      "address": "25461 Swiftshore Drive",
+      "coord": [
+        -122.663855,
+        45.341611
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "tanner-creek-park",
+      "name": "Tanner Creek Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/tanner-creek-park",
+      "address": "3456 Parker Road",
+      "coord": [
+        -122.642289,
+        45.364976
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Barbeque",
+        "Basketball Court",
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Reservable Area",
+        "Restroom",
+        "Skate Park",
+        "Spray Park",
+        "Tennis Court",
+        "Trails",
+        "Water Area",
+        "WiFi"
+      ]
+    },
+    {
+      "slug": "tualatin-river-open-space",
+      "name": "Tualatin River (Open Space)",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/tualatin-river-open-space",
+      "address": "2414 Michael Court",
+      "coord": [
+        -122.667246,
+        45.352578
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "west-bridge-park",
+      "name": "West Bridge Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/west-bridge-park",
+      "address": "5300 River Street",
+      "coord": [
+        -122.607363,
+        45.363016
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "River Access",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "west-linn-skate-park",
+      "name": "West Linn Skate Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/west-linn-skate-park",
+      "address": "3456 Parker Road",
+      "coord": [
+        -122.641008,
+        45.364222
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Barbeque",
+        "Picnic Tables",
+        "Restroom",
+        "Skate Park"
+      ]
+    },
+    {
+      "slug": "white-oak-savanna",
+      "name": "The White Oak Savanna",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/white-oak-savanna",
+      "address": "2425 Tannler DRive",
+      "coord": [
+        -122.650577,
+        45.35049
+      ],
+      "coordSource": "OpenStreetMap name search",
+      "amenities": [
+        "Natural Area",
+        "Picnic Tables",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "wilderness-park",
+      "name": "Wilderness Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/wilderness-park",
+      "address": "22101 Clark Street",
+      "coord": [
+        -122.623735,
+        45.366559
+      ],
+      "coordSource": "City of West Linn park map",
+      "amenities": [
+        "Natural Area",
+        "Paths",
+        "Restroom",
+        "Trails",
+        "Wildlife Viewing"
+      ]
+    },
+    {
+      "slug": "willamette-park",
+      "name": "Willamette Park",
+      "cityUrl": "https://westlinnoregon.gov/parksrec/willamette-park",
+      "address": "1100 12th Street",
+      "coord": [
+        -122.651691,
+        45.34018
+      ],
+      "coordSource": "US Census geocoder, from the City-listed address",
+      "amenities": [
+        "Athletic Fields",
+        "Barbeque",
+        "Covered Picnic Shelter",
+        "Handicap Accessible",
+        "Horseshoe Pits",
+        "Natural Area",
+        "Open Turf Area",
+        "Paths",
+        "Picnic Tables",
+        "Play Structure",
+        "Reservable Area",
+        "Restroom",
+        "River Access",
+        "Spray Park",
+        "Trails",
+        "Volleyball",
+        "Water Area",
+        "WiFi",
+        "Wildlife Viewing"
+      ]
+    }
+  ]
+}

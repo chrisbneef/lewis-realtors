@@ -32,9 +32,10 @@
   // key in 2026 and served "API KEY REQUIRED" tiles instead.) OSM's tile
   // policy allows light use like this with attribution; no key needed.
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
     maxZoom: 19,
   }).addTo(map);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>');
   // Set inline: Leaflet builds the tile pane at runtime, outside Astro's
   // scoped styles.
   tiles.getContainer().style.filter = "grayscale(1) sepia(0.1) brightness(1.12) contrast(0.7)";

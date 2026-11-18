@@ -1,0 +1,19 @@
+---
+// Breadcrumb trail for pages deeper than one level. `trail` is
+// [{ name, path }, ...]; the last entry is the current page.
+const { trail } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  {trail.map((t, i) =>
+    i < trail.length - 1
+      ? <><a href={t.path}>{t.name}</a><span aria-hidden="true">/</span></>
+      : <span aria-current="page">{t.name}</span>
+  )}
+</nav>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2rem; }
+  .crumbs a:hover { color: var(--gold-deep); }
+  .crumbs span[aria-current] { color: var(--ink); }
+</style>
