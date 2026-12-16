@@ -59,8 +59,7 @@
   ],
   "vendors": [
     {
-      "name": "Guaranteed Rate",
-      "short": "Guaranteed Rate",
+      "name": "Rate",
       "category": "mortgage",
       "person": "Dawn Carter",
       "personTitle": "VP of Mortgage Lending",
@@ -196,8 +195,8 @@
       "phoneHref": "tel:+19718011261",
       "email": "douglas@slaterinsurance.com",
       "location": "Tigard, Oregon",
-      "tagline": "Competitive coverage, personal service",
-      "blurb": "Douglas is a commercial insurance broker with Slater & Associates Insurance in Tigard. He pairs competitive insurance options with personal service, helping business owners find coverage that fits. The Slater team also handles personal, life, and health insurance.",
+      "tagline": "Competitive coverage, personalized service",
+      "blurb": "Douglas is a commercial insurance broker with Slater & Associates Insurance in Tigard. He pairs competitive insurance options with personalized service, helping business owners find coverage that fits.",
       "featured": true,
       "recommended": true,
       "placeholder": false,
