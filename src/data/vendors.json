@@ -51,34 +51,29 @@
   ],
   "vendors": [
     {
-      "name": "Renegade Home Mortgage",
+      "name": "Guaranteed Rate",
+      "short": "Guaranteed Rate",
       "category": "mortgage",
-      "url": "https://renegadehomemtg.com",
-      "phone": "(503) 974-3571",
-      "phoneHref": "tel:+15039743571",
-      "location": "West Linn, Oregon",
-      "serviceArea": "West Linn, Lake Oswego, Oregon City, Wilsonville, Tualatin, Canby, and Milwaukie",
-      "tagline": "Your local mortgage expert",
-      "blurb": "A West Linn independent mortgage broker that shops a wide network of lenders to find the right fit, with conventional, FHA, VA, USDA, jumbo, and investor options.",
-      "programs": [
-        "Conventional",
-        "FHA",
-        "VA",
-        "USDA",
-        "Jumbo",
-        "Investor / DSCR",
-        "Bank statement",
-        "All-in-one HELOC"
-      ],
-      "license": "NMLS 227081",
+      "person": "Dawn Carter",
+      "personTitle": "VP of Mortgage Lending",
+      "headshot": "/assets/pros/dawn-carter.jpg",
+      "url": "https://www.rate.com/loan-officers/dawn-carter-127668",
+      "phone": "(503) 351-1314",
+      "phoneHref": "tel:+15033511314",
+      "location": "Lake Oswego, Oregon",
+      "tagline": "Making the mortgage process easy",
+      "blurb": "Dawn keeps the home loan process simple and stays easy to reach from application to closing. She takes the time to walk you through your options so you understand them and feel comfortable with the loan you choose, whether you are buying your first home or you have owned for years.",
+      "license": "NMLS 127668",
+      "disclosure": "Guaranteed Rate, Inc. d/b/a Rate, NMLS 2611. Equal Housing Lender.",
       "featured": true,
       "recommended": true,
       "placeholder": false,
-      "logo": "/assets/pros/renegade.png",
+      "logo": "/assets/pros/rate.png",
       "schemaAddress": {
-        "locality": "West Linn",
+        "street": "16780 Bryant Rd.",
+        "locality": "Lake Oswego",
         "region": "OR",
-        "postal": "97068"
+        "postal": "97035"
       }
     },
     {

@@ -20,7 +20,7 @@ const gridCats = cats.filter((c) => usedCatIds.has(c.id));
 const faq = [
   {
     q: "Who does Lewis Realtors recommend for a mortgage in West Linn?",
-    a: "We refer Renegade Home Mortgage, an independent West Linn broker (NMLS 227081) that shops a wide network of lenders to find the right loan. Reach them at (503) 974-3571 or renegadehomemtg.com.",
+    a: "We refer Dawn Carter, VP of Mortgage Lending at Guaranteed Rate in Lake Oswego (NMLS 127668). She keeps the loan process simple and walks you through your options from application to closing. Reach her at (503) 351-1314.",
   },
   {
     q: "How do you choose the local pros you refer?",
@@ -41,7 +41,7 @@ const faq = [
 // stays out of structured data rather than being asserted with blanks. Address
 // comes from the vendor's own record, never assumed to be West Linn.
 const SCHEMA_TYPE = {
-  mortgage: "MortgageBroker",
+  mortgage: "FinancialService", // a direct lender, not a broker; schema.org has no lender type
   financial: "FinancialService",
   benefits: "InsuranceAgency",
   insurance: "InsuranceAgency",
@@ -140,7 +140,7 @@ const jsonLd = [realEstateAgent(), itemList, faqSchema(faq)];
               <div class="feat-foot">
                 {v.url ? (
                   <>
-                    <a class="btn btn--gold btn--compact" href={v.url} target="_blank" rel="noopener">Visit {v.name.split(" ")[0]}</a>
+                    <a class="btn btn--gold btn--compact" href={v.url} target="_blank" rel="noopener">Visit {v.short || v.name.split(" ")[0]}</a>
                     {v.phone && <a class="link vfoot-phone" href={v.phoneHref}>{v.phone}</a>}
                   </>
                 ) : v.phone ? (
@@ -149,7 +149,7 @@ const jsonLd = [realEstateAgent(), itemList, faqSchema(faq)];
                     {v.email && <a class="vfoot-email" href={`mailto:${v.email}`}>{v.email}</a>}
                   </>
                 ) : (
-                  <a class="link" href="/contact">Ask about {v.name.split(" ")[0]} <span class="arrow">&rarr;</span></a>
+                  <a class="link" href="/contact">Ask about {v.short || v.name.split(" ")[0]} <span class="arrow">&rarr;</span></a>
                 )}
               </div>
             </article>
