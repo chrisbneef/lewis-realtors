@@ -33,6 +33,10 @@
       "label": "Remodel & Contractors"
     },
     {
+      "id": "painting",
+      "label": "Painting & Coatings"
+    },
+    {
       "id": "handyman",
       "label": "Handyman & Repair"
     },
@@ -151,6 +155,31 @@
       "recommended": true,
       "placeholder": false,
       "logo": "/assets/pros/terra-aesthetics.png"
+    },
+    {
+      "name": "LIME Painting",
+      "category": "painting",
+      "person": "Luke Klein",
+      "personTitle": "General Manager, Lake Oswego",
+      "headshot": "/assets/pros/luke-klein.jpg",
+      "url": "https://limepainting.com/lake-oswego-or/",
+      "phone": "(503) 313-0502",
+      "phoneHref": "tel:+15033130502",
+      "email": "luke@limepainting.com",
+      "location": "Lake Oswego, Oregon",
+      "serviceArea": "Lake Oswego, West Linn, Tualatin, Beaverton, and surrounding Oregon communities",
+      "tagline": "More than a painting company",
+      "blurb": "Luke leads LIME Painting in Lake Oswego, a coatings company that maintains and restores custom homes. Cabinetry, masonry, stain-grade wood, and trim each get the preparation, products, and application that material calls for. He grew up in Tigard and Lake Oswego, served in the military, and runs the team on LIME's core values of Love, Integrity, Mission, and Excellence.",
+      "featured": true,
+      "recommended": true,
+      "placeholder": false,
+      "logo": "/assets/pros/lime-painting.png",
+      "schemaAddress": {
+        "street": "5 Centerpointe Dr, Suite 400",
+        "locality": "Lake Oswego",
+        "region": "OR",
+        "postal": "97035"
+      }
     },
     {
       "name": "A trusted home inspector",
