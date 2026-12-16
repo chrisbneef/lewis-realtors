@@ -29,6 +29,10 @@
       "label": "Home Insurance"
     },
     {
+      "id": "commercial",
+      "label": "Business Insurance"
+    },
+    {
       "id": "contractor",
       "label": "Remodel & Contractors"
     },
@@ -179,6 +183,30 @@
         "locality": "Lake Oswego",
         "region": "OR",
         "postal": "97035"
+      }
+    },
+    {
+      "name": "Slater & Associates Insurance",
+      "category": "commercial",
+      "person": "Douglas Lovenburg",
+      "personTitle": "Account Representative",
+      "headshot": "/assets/pros/douglas-lovenburg.jpg",
+      "url": "https://www.slaterinsurance.com/why-slater/our-team/douglas-lovenburg/",
+      "phone": "(971) 801-1261",
+      "phoneHref": "tel:+19718011261",
+      "email": "douglas@slaterinsurance.com",
+      "location": "Tigard, Oregon",
+      "tagline": "Competitive coverage, personal service",
+      "blurb": "Douglas is a commercial insurance broker with Slater & Associates Insurance in Tigard. He pairs competitive insurance options with personal service, helping business owners find coverage that fits. The Slater team also handles personal, life, and health insurance.",
+      "featured": true,
+      "recommended": true,
+      "placeholder": false,
+      "logo": "/assets/pros/slater-insurance.png",
+      "schemaAddress": {
+        "street": "16850 SW Upper Boones Ferry Rd. #B",
+        "locality": "Tigard",
+        "region": "OR",
+        "postal": "97224"
       }
     },
     {

@@ -45,6 +45,7 @@ const SCHEMA_TYPE = {
   financial: "FinancialService",
   benefits: "InsuranceAgency",
   insurance: "InsuranceAgency",
+  commercial: "InsuranceAgency",
   wellness: "HealthAndBeautyBusiness",
   painting: "HousePainter",
 };
@@ -367,6 +368,10 @@ const jsonLd = [realEstateAgent(), itemList, faqSchema(faq)];
   .invite-lead { color: var(--ink-onDark-soft); margin-top: 0.8rem; max-width: 56ch; }
   .faq-narrow { max-width: 820px; }
 
+  /* Three across: a lone card on the last row sits in the middle column */
+  @media (min-width: 1101px) {
+    .feat-card:last-child:nth-child(3n + 1) { grid-column: 2; }
+  }
   @media (max-width: 900px) {
     .feat-grid { grid-template-columns: 1fr; }
   }
