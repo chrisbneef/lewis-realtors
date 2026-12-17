@@ -17,6 +17,10 @@
       "label": "Financial Advisory"
     },
     {
+      "id": "bookkeeping",
+      "label": "Bookkeeping"
+    },
+    {
       "id": "benefits",
       "label": "Health Insurance & Benefits"
     },
@@ -207,6 +211,25 @@
         "region": "OR",
         "postal": "97224"
       }
+    },
+    {
+      "name": "ClearMark Bookkeeping",
+      "category": "bookkeeping",
+      "person": "Bonnie Crawford",
+      "personTitle": "Owner",
+      "headshot": "/assets/pros/bonnie-crawford.jpg",
+      "url": "https://www.clearmarkbookkeeping.com/",
+      "phone": "(503) 567-7115",
+      "phoneHref": "tel:+15035677115",
+      "email": "bonnie@clearmarkbookkeeping.com",
+      "location": "Portland metro, Oregon",
+      "serviceArea": "Portland metro, Oregon",
+      "tagline": "Monthly bookkeeping",
+      "blurb": "Bonnie helps small and medium-sized businesses save time and build confidence in their company financials. She specializes in law firm bookkeeping but loves helping all types of business owners reach their goals and feel like they aren't alone on the journey.",
+      "featured": true,
+      "recommended": true,
+      "placeholder": false,
+      "logo": "/assets/pros/clearmark-bookkeeping.png"
     },
     {
       "name": "A trusted home inspector",
